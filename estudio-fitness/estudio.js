@@ -10,7 +10,7 @@
       lead: 'Pilates reformer y barre en Lomas de Angelópolis. Es necesario reservar.',
       address: 'P.º Sinfonía, Lomas de Angelópolis', phone: '220 175 7145', ig: '@novamx.studio',
       hours: 'El horario cambia cada día. Es necesario reservar. Horas exactas: ' + POR_CONFIRMAR + '.',
-      art: 'reformer', policyHours: 4,
+      photo: ['1747239202356-764770773c9a', 'Mujer practicando pilates en una máquina reformer dentro de un estudio luminoso'], policyHours: 4,
       types: { reformer: { name: 'Reformer', dur: 50, cap: 8 }, barre: { name: 'Barre', dur: 50, cap: 12 }, flow: { name: 'Mat flow', dur: 50, cap: 10 } },
       coaches: { c1: 'Renata Ibáñez', c2: 'Mariana Cuevas', c3: 'Sofía Beltrán' },
       week: {
@@ -33,7 +33,7 @@
       lead: 'Pilates en Reserva Territorial Atlixcáyotl, frente a Ibero. Aquí se reserva tu lugar en cada clase.',
       address: 'Av. del Sol 9, Reserva Territorial Atlixcáyotl (frente a Ibero)', phone: '222 484 5903', ig: '',
       hours: 'Lunes a jueves en la mañana y en la tarde, viernes en la mañana. Fin de semana cerrado. Horas exactas: ' + POR_CONFIRMAR + '.',
-      art: 'reformer', policyHours: 6,
+      photo: ['1783841193384-4269c68aa050', 'Estudio de pilates amplio con máquinas reformer alineadas'], policyHours: 6,
       types: { mat: { name: 'Pilates mat', dur: 55, cap: 12 }, reformer: { name: 'Pilates reformer', dur: 55, cap: 6 }, suave: { name: 'Pilates suave', dur: 55, cap: 10 } },
       coaches: { c1: 'Ana Lucero', c2: 'Paola Serrano', c3: 'Jimena Robles' },
       week: {
@@ -55,7 +55,7 @@
       lead: 'Funcional y CrossFit en Lomas de Angelópolis. La reserva es obligatoria.',
       address: 'Av. del Castillo 5421, Centro Lomas, Lomas de Angelópolis', phone: '222 688 1478', ig: '',
       hours: 'Lunes a viernes en horario partido, sábado de 9:00 a 12:00. Reserva obligatoria. Horas exactas entre semana: ' + POR_CONFIRMAR + '.',
-      art: 'barbell', policyHours: 3,
+      photo: ['1534258936925-c58bed479fcb', 'Dos personas entrenando con cuerdas de batalla en un gimnasio'], policyHours: 3,
       types: { wod: { name: 'CrossFit WOD', dur: 60, cap: 14 }, fuerza: { name: 'Fuerza', dur: 60, cap: 12 }, funcional: { name: 'Funcional', dur: 60, cap: 16 } },
       coaches: { c1: 'Héctor Valdés', c2: 'Mauricio Preciado', c3: 'Karla Ledesma' },
       week: {

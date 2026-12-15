@@ -21,7 +21,7 @@
   const PRESETS = {
     muelita: {
       id: 'muelita', name: 'Muelita Tapada Clínica Dental', short: 'Muelita Tapada', doctor: 'Dr. Luis Alberto Ortega Contreras',
-      kind: 'Odontología general, ortodoncia y odontopediatría', art: 'tooth', phone: POR,
+      kind: 'Odontología general, ortodoncia y odontopediatría', photo: ['1777331903190-341a3dd0441b', 'Dentista conversando con una paciente en un consultorio dental moderno'], phone: POR,
       lead: 'Odontología general, ortodoncia y odontopediatría en Bella Vista, Puebla. Agenda tu cita en línea, sin llamadas.',
       typeIds: ['valoracion', 'limpieza', 'ortodoncia', 'odontopediatria', 'urgencia'], realTypes: ['valoracion', 'ortodoncia', 'odontopediatria'],
       sedes: [{ id: 'bella-vista', name: 'Bella Vista', address: 'Av. 21 Ote. 1601, Bella Vista, Puebla 72533', q: 'Av. 21 Ote. 1601, Bella Vista, Puebla 72533, Puebla, México', chairs: 2, week: { 1: W5, 2: W5, 3: W5, 4: W5, 5: W5, 6: [[540, 780]] } }],
@@ -37,7 +37,7 @@
     },
     banuelos: {
       id: 'banuelos', name: 'Consultorio Dental Dra. Mayte Bañuelos Juárez', short: 'Dra. Bañuelos', doctor: 'Dra. Mayte Bañuelos Juárez',
-      kind: 'Odontología con dos sedes: Tlaxcala y San Andrés Cholula', art: 'chair', phone: POR,
+      kind: 'Odontología con dos sedes: Tlaxcala y San Andrés Cholula', photo: ['1629909613654-28e377c37b09', 'Consultorio dental luminoso con sillón y equipo'], phone: POR,
       lead: 'Consulta dental en Tlaxcala y San Andrés Cholula. Elige sede, día y hora desde aquí.',
       typeIds: ['valoracion', 'limpieza', 'ortodoncia', 'urgencia'], realTypes: ['valoracion'],
       sedes: [
@@ -299,33 +299,6 @@
   };
   const chip = (key, label) => { const s = STATUS[key]; return '<span class="chip ' + s[0] + '">' + icon(s[1]) + safe(label || s[2]) + '</span>'; };
 
-  /* Ilustraciones propias del hero: diente con cepillo (Muelita) y sillón dental (Bañuelos). */
-  const TOOTH = 'M60 10C30 10 8 34 8 70c0 30 16 46 22 80 6 36 10 62 28 62 18 0 20-42 42-42s24 42 42 42c18 0 22-26 28-62 6-34 22-50 22-80 0-36-22-60-52-60-16 0-26 10-40 10S76 10 60 10Z';
-  const ART = {
-    tooth: '<svg class="art" viewBox="0 0 480 400" role="img" aria-labelledby="art-t"><title id="art-t">Un diente junto a un cepillo de dientes con pasta</title>' +
-      '<circle class="a-soft" cx="240" cy="205" r="178"/>' +
-      '<circle class="a-line" cx="86" cy="96" r="11"/><circle class="a-line" cx="60" cy="140" r="6"/><circle class="a-line" cx="410" cy="82" r="9"/>' +
-      '<g transform="translate(110 70) scale(1.1)"><path class="a-main" d="' + TOOTH + '"/><path class="a-shade" d="M150 40c14 6 24 24 22 46"/>' +
-      '<path class="a-shade" d="M34 56c4-16 14-26 30-30"/></g>' +
-      '<g transform="translate(330 262) rotate(-38)"><rect class="a-acc" x="44" y="-11" width="150" height="22" rx="11"/><rect class="a-acc" x="14" y="-7" width="40" height="14" rx="6"/>' +
-      '<rect class="a-main" x="-50" y="-15" width="76" height="30" rx="9"/>' +
-      '<g class="a-bristle"><rect x="-44" y="-33" width="7" height="20" rx="3"/><rect x="-32" y="-33" width="7" height="20" rx="3"/><rect x="-20" y="-33" width="7" height="20" rx="3"/><rect x="-8" y="-33" width="7" height="20" rx="3"/><rect x="4" y="-33" width="7" height="20" rx="3"/><rect x="16" y="-33" width="7" height="20" rx="3"/></g>' +
-      '<rect class="a-paste" x="-46" y="-42" width="70" height="12" rx="6"/></g>' +
-      '<circle class="a-bubble" cx="336" cy="104" r="16"/><circle class="a-bubble" cx="372" cy="138" r="10"/><circle class="a-bubble" cx="318" cy="150" r="7"/></svg>',
-    chair: '<svg class="art" viewBox="0 0 480 400" role="img" aria-labelledby="art-t"><title id="art-t">Un sillón dental con lámpara y bandeja de instrumental</title>' +
-      '<circle class="a-soft" cx="240" cy="205" r="178"/>' +
-      '<circle class="a-ring" cx="64" cy="70" r="40"/><g transform="translate(42 46) scale(.22)"><path class="a-main" d="' + TOOTH + '"/></g>' +
-      '<path class="a-line" d="M60 346H430"/>' +
-      '<path class="a-beam" d="M318 112 410 232 260 232Z"/>' +
-      '<path class="a-stroke" d="M398 346V128c0-34-30-52-70-52"/><rect class="a-acc" x="278" y="62" width="64" height="30" rx="14"/><circle class="a-main" cx="312" cy="77" r="6"/>' +
-      '<rect class="a-main" x="196" y="326" width="150" height="18" rx="9"/><rect class="a-acc" x="256" y="270" width="26" height="60" rx="6"/>' +
-      '<g transform="rotate(-20 190 260)"><rect class="a-acc" x="140" y="106" width="58" height="168" rx="26"/><rect class="a-main" x="128" y="92" width="82" height="40" rx="18"/></g>' +
-      '<rect class="a-acc" x="168" y="244" width="178" height="38" rx="18"/>' +
-      '<g transform="rotate(14 340 262)"><rect class="a-acc" x="332" y="248" width="64" height="26" rx="12"/></g>' +
-      '<path class="a-stroke" d="M170 230c40 12 80 6 110-10"/>' +
-      '<rect class="a-main" x="28" y="224" width="86" height="12" rx="6"/><path class="a-stroke" d="M72 236v110"/><path class="a-stroke" d="M44 220v-28m16 28v-34m16 34v-22"/></svg>'
-  };
-
   function presetId() {
     let id = 'muelita';
     try { id = new URLSearchParams(location.search).get('clinica') || 'muelita'; } catch (e) { /* sin URL */ }
@@ -336,7 +309,7 @@
     document.documentElement.dataset.preset = pid;
     document.querySelectorAll('[data-icon]').forEach(e => { e.innerHTML = icon(e.dataset.icon); });
     document.querySelectorAll('[data-p]').forEach(e => { e.textContent = P[e.dataset.p] || ''; });
-    document.querySelectorAll('[data-art]').forEach(e => { e.innerHTML = ART[P.art]; });
+    document.querySelectorAll('[data-art]').forEach(e => { e.innerHTML = '<img src="https://images.unsplash.com/photo-' + P.photo[0] + '?w=900&auto=format&q=70" alt="' + safe(P.photo[1]) + '" width="900" height="675" fetchpriority="high">'; });
     document.querySelectorAll('[data-switch]').forEach(box => {
       box.innerHTML = Object.keys(PRESETS).map(k => '<a href="' + box.dataset.switch + '?clinica=' + k + '"' + (k === pid ? ' aria-current="true"' : '') + '>' + safe(PRESETS[k].short) + '</a>').join('');
     });

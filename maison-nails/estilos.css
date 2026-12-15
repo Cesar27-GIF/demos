@@ -98,63 +98,10 @@ textarea { resize: vertical; }
 .booking-cover h1 { margin-top: 8px; font: 400 clamp(2.75rem, 7vw, 6rem)/.94 var(--serif); letter-spacing: -.065em; }
 .cover-subtitle { max-width: 36ch; color: var(--muted); margin-top: 16px; }
 .cover-button { margin-top: 20px; }
-.polish-figure { container-type: inline-size; margin: 0; background: #eededb; }
-.polish-fan { position: relative; height: clamp(144px, 49cqi, 272px); }
-.polish-fan > span {
-  position: absolute;
-  bottom: 12%;
-  left: calc(50% - var(--handle-width) / 2);
-  width: var(--handle-width);
-  height: min(40cqi, 216px);
-  --handle-width: min(5cqi, 24px);
-  transform: rotate(var(--angle));
-  transform-origin: center calc(100% - var(--handle-width) / 2);
-  background: #f7ece4;
-  border: 1px solid #c7afa7;
-  border-radius: 12px;
-  box-shadow: 2px 2px 3px #32252225;
-}
-.polish-fan > span:nth-child(1) { --angle: -53deg; --lacquer: #f1d7c3; }
-.polish-fan > span:nth-child(2) { --angle: -27deg; --lacquer: #ce9390; }
-.polish-fan > span:nth-child(3) { --angle: 0deg; --lacquer: #ad626c; }
-.polish-fan > span:nth-child(4) { --angle: 27deg; --lacquer: #8c4051; }
-.polish-fan > span:nth-child(5) { --angle: 53deg; --lacquer: #542d39; }
-.polish-fan > span::before {
-  content: '';
-  position: absolute;
-  width: min(13cqi, 64px);
-  height: 49%;
-  inset: -1px auto auto 50%;
-  translate: -50%;
-  border: 1px solid #35222635;
-  border-radius: 52% 52% 36% 36% / 68% 68% 24% 24%;
-  background: var(--lacquer);
-  box-shadow: inset -4px -4px #221b2220, 2px 3px 4px #32252230;
-}
-.polish-fan > span::after {
-  content: '';
-  position: absolute;
-  top: 14%;
-  right: 105%;
-  width: 4px;
-  height: 22%;
-  border-radius: 4px;
-  rotate: 8deg;
-  background: #fffaf74d;
-}
-.polish-fan::after {
-  content: '';
-  position: absolute;
-  bottom: calc(12% + min(2.5cqi, 12px) - 4px);
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border: 1px solid #9a7569;
-  border-radius: 50%;
-  background: #cfafa0;
-}
-.polish-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid #d4bcb7; padding: 8px 12px; font-size: .75rem; }
-.polish-figure figcaption span { color: var(--muted); }
+.cover-photo { margin: 0; background: #eededb; }
+.cover-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.cover-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; border-top: 1px solid #d4bcb7; padding: 8px 12px; font-size: .75rem; }
+.cover-photo figcaption span { color: var(--muted); }
 .booking-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; padding-block: 0 40px; scroll-margin-top: 8px; }
 .booking-summary { position: sticky; z-index: 2; top: 0; min-width: 0; padding: 20px; border: 1px solid var(--line); background: var(--wash); }
 .booking-summary h2 { margin-bottom: 12px; font: 400 1.75rem/1.1 var(--serif); letter-spacing: -.03em; }
@@ -497,8 +444,3 @@ dialog::backdrop { background: #2e252470; }
 .ubi-nota { font-size: .8125rem; color: var(--muted); margin-bottom: 20px; }
 .ubi-mapa { width: 100%; height: 360px; border: 1px solid var(--line); border-radius: 12px; background: var(--wash); }
 @media (max-width: 760px) { .ubi-inner { grid-template-columns: 1fr; } .ubi-mapa { height: 280px; } }
-
-/* Muestrario: cada punta muestra un servicio real de su ficha (gel, francés, acrílico, nail art) */
-.polish-fan > span:nth-child(2)::before { background: linear-gradient(to bottom, #fffaf6 0 30%, var(--lacquer) 30%); }
-.polish-fan > span:nth-child(4)::before { background: radial-gradient(circle, #f7e9df 0 2px, transparent 2.5px) 0 0 / 10px 10px, var(--lacquer); }
-.polish-fan > span:nth-child(5)::before { background: linear-gradient(100deg, transparent 0 45%, #c9a25a 45% 55%, transparent 55%), var(--lacquer); }

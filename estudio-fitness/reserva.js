@@ -16,7 +16,7 @@
   $('#loc-phone').textContent = P.phone;
   if (P.ig) $('#loc-ig-line').hidden = false;
   document.querySelectorAll('[data-icon-chip]').forEach(e => { e.insertAdjacentHTML('afterbegin', E.icon(e.dataset.iconChip)); });
-  document.querySelector('.hero').dataset.art = P.art;
+  const hi = $('#hero-img'); hi.src = 'https://images.unsplash.com/photo-' + P.photo[0] + '?w=900&auto=format&q=70'; hi.alt = P.photo[1];
   $('#map').src = 'https://www.google.com/maps?q=' + encodeURIComponent(P.address + ', Puebla, México') + '&output=embed';
   $('#day-tabs').setAttribute('role', 'group');
   $('#f-type').innerHTML = '<option value="">Todos los tipos</option>' + Object.entries(P.types).map(([k, t]) => `<option value="${k}">${E.safe(t.name)}</option>`).join('');

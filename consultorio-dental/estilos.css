@@ -64,19 +64,8 @@ main:focus { outline: none; }
 .hero-copy > * + * { margin-top: 16px; }
 .lead { font-size: 18px; color: var(--muted); max-width: 52ch; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-art { max-width: 460px; width: 100%; justify-self: center; }
-.art { width: 100%; height: auto; display: block; }
-.a-soft { fill: var(--tint); } .a-main { fill: #fff; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
-.a-acc { fill: var(--primary); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
-.a-shade { fill: none; stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
-.a-ink { fill: var(--ink); } .a-cheek { fill: var(--accent-soft); }
-.a-stroke { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.a-line { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
-.a-ring { fill: #fff; stroke: var(--ink); stroke-width: 5; }
-.a-bristle rect { fill: #fff; stroke: var(--ink); stroke-width: 3; }
-.a-paste { fill: var(--accent); stroke: var(--ink); stroke-width: 4; }
-.a-bubble { fill: #fff; stroke: var(--primary); stroke-width: 4; }
-.a-beam { fill: var(--accent); opacity: .18; }
+.hero-art { max-width: 520px; width: 100%; justify-self: center; }
+.hero-art img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: var(--tint); }
 
 /* Secciones */
 .band { padding: 32px 0; border-top: 1px solid var(--line); }
