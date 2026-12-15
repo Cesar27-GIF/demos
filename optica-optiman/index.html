@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Óptica Optiman · Puebla · Propuesta de sitio</title>
+<meta name="description" content="Propuesta de sitio para Óptica Optiman: examen de la vista, consulta de pedidos y armazones en dos sucursales de Puebla.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161a'/%3E%3Ccircle cx='10' cy='17' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22' cy='17' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M15 16h2' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z M12 10v4 M12 17v.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio" aria-label="Óptica Optiman, inicio"><b>Optiman</b> <i>óptica · Puebla</i></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#pedido">Mi pedido</a>
+      <a href="#examen">Examen de la vista</a>
+      <a href="#armazones">Armazones</a>
+      <a href="#sucursales">Sucursales</a>
+      <a class="btn azul sm" id="wa-top" href="https://wa.me/522221251736?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20%C3%B3ptica" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir (WhatsApp por confirmar)</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="inicio">
+  <div class="wrap hero-g">
+    <div>
+      <h1>Tu vista en buenas manos, y tus lentes sin adivinar.</h1>
+      <p class="lead">Examen de la vista, armazones y lentes en dos sucursales del centro de Puebla. Consulta si tus lentes ya están listos sin tener que llamar.</p>
+      <div class="hero-cta">
+        <a class="btn azul" href="#pedido">¿Ya están mis lentes?</a>
+        <a class="btn out" href="#examen">Agendar examen de la vista</a>
+      </div>
+      <div class="datos" aria-label="Datos de Google Maps">
+        <div><b>4.9</b>491 opiniones en Google</div>
+        <div><b>2</b>sucursales en Puebla</div>
+        <div><b>10 a.m.</b>abre la sucursal Av. 4 Pte.</div>
+      </div>
+    </div>
+    <div class="optotipo" aria-hidden="true">
+      <div class="fila f1">E</div><div class="fila f2">F P</div><div class="fila f3">T O Z</div><div class="fila f4">L P E D</div><div class="fila f5">P E C F D</div>
+      <p>Optotipo ilustrativo. El examen real lo hace tu optometrista.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pedido" aria-labelledby="t-ped">
+  <div class="wrap">
+    <h2 id="t-ped">¿Ya están mis lentes?</h2>
+    <p class="lead">Escribe tu folio (viene en tu nota) y el teléfono con el que hiciste tu pedido. Verás en qué etapa va y la fecha prometida.</p>
+    <div class="pedido-g">
+      <div class="tarjeta">
+        <h3>Consultar mi pedido</h3>
+        <form class="cols" id="f-ped" novalidate>
+          <label class="campo"><span>Folio</span><input id="p-folio" name="folio" autocomplete="off" placeholder="OB-1042" aria-describedby="e-folio" autocapitalize="characters"><small>Aparece en tu nota de pedido.</small><span class="err" id="e-folio" aria-live="polite"></span></label>
+          <label class="campo"><span>Teléfono (10 dígitos)</span><input id="p-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="222 123 4567" aria-describedby="e-tel"><span class="err" id="e-tel" aria-live="polite"></span></label>
+          <button class="btn azul" type="submit">Ver estado de mi pedido</button>
+          <button class="chip-demo" type="button" id="demo-fill">Probar con un pedido de ejemplo (DEMO)</button>
+        </form>
+      </div>
+      <div class="res" id="res" aria-live="polite"><div class="vacio"><p>Aquí verás la línea de tu pedido: recibido, en laboratorio, listo para recoger y entregado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="examen" aria-labelledby="t-ex">
+  <div class="wrap">
+    <h2 id="t-ex">Agenda tu examen de la vista</h2>
+    <p class="lead">Elige sucursal, día y hora. La óptica confirma tu cita por teléfono. Costo del examen: <span class="pend">[POR CONFIRMAR]</span>.</p>
+    <div class="examen-g">
+      <div class="tarjeta" id="ex-box"></div>
+      <aside class="resumen" aria-label="Resumen de tu cita"><h3>Tu cita</h3>
+        <dl><div><dt>Sucursal</dt><dd id="rs-suc" class="vac">Sin elegir</dd></div><div><dt>Día y hora</dt><dd id="rs-fh" class="vac">Sin elegir</dd></div><div><dt>Contacto</dt><dd id="rs-cn" class="vac">Sin llenar</dd></div></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="armazones" aria-labelledby="t-arm">
+  <div class="wrap">
+    <h2 id="t-arm">Armazones</h2>
+    <p class="lead">Una muestra de los estilos que puedes ver en sucursal. Los modelos y las fotos reales los define la óptica.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por categoría" id="filtros"></div>
+    <div class="rejilla" id="rejilla" aria-live="polite"></div>
+    <p class="nota">Modelos de ejemplo (dibujos esquemáticos, no son productos reales). Precios: precio en sucursal, según la graduación y el tipo de mica.</p>
+  </div>
+</section>
+
+<section class="sec" id="opiniones" aria-labelledby="t-op">
+  <div class="wrap">
+    <h2 id="t-op">Opiniones en Google</h2>
+    <div class="op-g">
+      <div class="op"><div class="n">4.9 <small>de 5</small></div><p>491 opiniones · sucursal Av. 4 Poniente</p></div>
+      <div class="op"><div class="n">4.8 <small>de 5</small></div><p>162 opiniones · sucursal Av. 2 Oriente</p></div>
+    </div>
+    <p class="nota" style="margin-top:1.25rem">Lo que más mencionan las personas en Google (número de opiniones que lo mencionan):</p>
+    <p class="nota" style="margin-top:1.5rem">Del resumen de opiniones en Google Maps (consultado el 14 de diciembre de 2026):</p>
+    <ul class="citas"><li>“Excelente servicio, una buena atención y los lentes de buena calidad”</li><li>“Excelente atención, amabilidad y profesionalidad”</li><li>“Buen trato, atención e información para lo que busque, salgo con lentes nuevos.”</li></ul>
+    <div class="etq"><span>Precios · 80</span><span>Sucursal · 26</span><span>Accesibles · 25</span></div>
+  </div>
+</section>
+
+<section class="sec" id="sucursales" aria-labelledby="t-suc">
+  <div class="wrap">
+    <h2 id="t-suc">Dos sucursales en Puebla</h2>
+    <p class="lead">Horario completo: <span class="pend">[POR CONFIRMAR]</span>. La sucursal de Av. 4 Pte. abre a las 10 a.m.</p>
+    <div class="suc-g">
+      <article class="suc">
+        <iframe title="Mapa de la sucursal Av. 4 Poniente" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%204%20Pte.%20910%2C%20San%20Pablo%20de%20los%20Frailes%2C%2072000%20Puebla&amp;output=embed"></iframe>
+        <div class="suc-in"><h3>Av. 4 Poniente</h3>
+          <p><svg class="ico"><use href="#i-pin"/></svg><span>Av. 4 Pte. 910, Loc. A, San Pablo de los Frailes, 72000 Puebla</span></p>
+          <p><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+522221251736">222 125 1736</a></p>
+          <div class="suc-acc"><a class="btn azul sm" href="https://wa.me/522221251736" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir (WhatsApp por confirmar)</a>
+          <a class="btn out sm" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%204%20Pte.%20910%2C%2072000%20Puebla" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+      </article>
+      <article class="suc">
+        <iframe title="Mapa de la sucursal Av. 2 Oriente" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Opticas%20Puebla%20Optiman%2C%20Av%202%20Ote%2012%2C%20Puebla&amp;output=embed"></iframe>
+        <div class="suc-in"><h3>Av. 2 Oriente</h3>
+          <p><svg class="ico"><use href="#i-pin"/></svg><span>Av. 2 Ote. 12, Puebla</span></p>
+          <p><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+522222427724">222 242 7724</a></p>
+          <div class="suc-acc"><a class="btn azul sm" href="https://wa.me/522222427724" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Escribir (WhatsApp por confirmar)</a>
+          <a class="btn out sm" href="https://www.google.com/maps/search/?api=1&amp;query=Opticas%20Puebla%20Optiman%2C%20Av%202%20Ote%2012%2C%20Puebla" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p class="demo">Propuesta de sitio preparada por César Arévalo para Óptica Optiman · no es el sitio oficial. Datos de pedidos y citas: ejemplo (DEMO).</p>
+    <a href="admin.html">Panel de la óptica</a>
+  </div>
+</footer>
+
+<script src="store.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

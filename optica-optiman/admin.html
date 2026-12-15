@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de la óptica · Optiman (demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c3b9a'/%3E%3Ccircle cx='10' cy='17' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='22' cy='17' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body class="panel">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4 M12 12v9"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M8.5 12a3.5 3.5 0 0 1 3.5-3.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5z M9 8V7a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z M12 10v4 M12 17v.5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</svg>
+<a class="skip" href="#vista">Saltar al contenido</a>
+<header class="top">
+  <div class="top-in">
+    <span class="marca"><b>Optiman</b> <i>panel de la óptica · DEMO</i></span>
+    <nav class="nav" aria-label="Secciones del panel" id="tabs"></nav>
+  </div>
+</header>
+<div id="alerta"></div>
+<p class="wrap nota-real">En la versión real: inicio de sesión y datos en servidor. Esta demo guarda todo en este navegador.</p>
+<main id="vista" class="wrap pv" tabindex="-1"></main>
+<footer class="pie">
+  <div class="wrap">
+    <p class="demo">Propuesta de sitio preparada por César Arévalo para Óptica Optiman · no es el sitio oficial. Todos los datos son de ejemplo (DEMO) y se guardan solo en este navegador.</p>
+    <span><a href="index.html">Ver el sitio del cliente</a> · <button class="btn out sm" id="reset" type="button" style="color:#fff;border-color:#fff">Restablecer ejemplo</button></span>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<script src="store.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
