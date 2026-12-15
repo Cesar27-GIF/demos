@@ -108,11 +108,7 @@ section.bloque.alt { background: var(--paper); }
 @media (max-width: 900px) { .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .pasos { grid-template-columns: 1fr; } }
 
 .zonas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; }
-.zonas svg { width: 100%; max-width: 300px; height: auto; display: block; margin-inline: auto; }
-.zonas .v { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; transition: fill .15s; }
-.zonas g.z.on .v, .zonas g.z.on .lin { fill: var(--acc-t); stroke: var(--acc); }
-.zonas .lin { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; } .zonas g.z.on .lin { stroke-width: 2.4; }
-.zonas text { font: 600 13px var(--sans); fill: var(--muted); } .zonas g.z.on text { fill: var(--acc-d); }
+.foto { margin: 0; } .foto img { width: 100%; max-width: 380px; aspect-ratio: 4 / 5; object-fit: cover; display: block; margin-inline: auto; border-radius: 4px; background: var(--line); } .foto figcaption { font-size: .8125rem; color: var(--muted); margin-top: 8px; text-align: center; }
 .zlist { list-style: none; margin: 0; padding: 0; }
 .zlist li { border-top: 1px solid var(--line); padding: 16px 0; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
 .zlist li:last-child { border-bottom: 1px solid var(--line); }

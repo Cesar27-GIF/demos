@@ -90,7 +90,7 @@ fieldset { min-inline-size: 0; padding: 0; border: 0; margin: 0; }
 .enlace-portada { display: inline-flex; min-block-size: 44px; align-items: center; gap: 8px; color: var(--marfil); font-size: .875rem; text-underline-offset: 4px; }
 .enlace-portada:hover { color: var(--cobre-claro); }
 .mesa-portada { min-inline-size: 0; margin: 0; }
-.mesa-ilustrada { inline-size: 100%; block-size: auto; background: #773f2f; border-radius: 4px; }
+.mesa-ilustrada { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #773f2f; border-radius: 4px; }
 .mesa-leyenda { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-block: 12px; border-bottom: 1px solid var(--oscuro-linea); }
 .mesa-leyenda span { font: 400 1.125rem/1.2 var(--serif); }
 .mesa-leyenda small { color: var(--noche-suave); font-size: .75rem; }

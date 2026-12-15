@@ -74,11 +74,6 @@ main { display: block; }
 .hero-cta { display: flex; gap: .75rem; flex-wrap: wrap; }
 .datos { display: flex; gap: 1.75rem; flex-wrap: wrap; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); color: var(--gris); font-size: .9375rem; }
 .datos b { display: block; color: var(--tinta); font: 600 1.5rem/1.1 var(--serif); }
-.optotipo { background: var(--papel); border: 1.5px solid var(--tinta); border-radius: 22px 22px 22px 4px; padding: 1.75rem 1.5rem 1.25rem; text-align: center; box-shadow: 8px 8px 0 var(--talavera); }
-.optotipo .fila { font-family: var(--serif); font-weight: 700; letter-spacing: .35em; margin-right: -.35em; line-height: 1.1; }
-.optotipo .f1 { font-size: clamp(3.5rem, 9vw, 6rem); } .optotipo .f2 { font-size: clamp(2.5rem, 6vw, 4rem); } .optotipo .f3 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
-.optotipo .f4 { font-size: clamp(1.15rem, 2.4vw, 1.6rem); } .optotipo .f5 { font-size: clamp(.8125rem, 1.4vw, 1rem); }
-.optotipo p { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--linea); font-size: .875rem; color: var(--gris); letter-spacing: 0; }
 @media (max-width: 880px) { .hero-g { grid-template-columns: 1fr; gap: 2rem; } .hero { padding-top: 2rem; } }
 
 /* ¿Ya están mis lentes? */
@@ -139,7 +134,9 @@ form.cols { display: grid; gap: 1rem; }
 .fil[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .arm { background: var(--papel); border: 1.5px solid var(--linea); border-radius: 14px; padding: 1rem 1rem 1.1rem; display: grid; gap: .5rem; }
-.arm svg { width: 100%; height: auto; color: var(--tinta); background: var(--hueso); border-radius: 10px; }
+.foto-h, .foto-b { margin: 0; } .foto-h img, .foto-b img { display: block; width: 100%; object-fit: cover; border-radius: 14px; background: var(--hueso); }
+.foto-h img { aspect-ratio: 4 / 3; } .foto-b img { aspect-ratio: 21 / 8; margin-top: 1.5rem; }
+.foto-h figcaption, .foto-b figcaption { font-size: .8125rem; color: var(--gris); margin-top: .4rem; }
 .arm h3 { font-size: 1.0625rem; } .arm .m { color: var(--gris); font-size: .875rem; }
 .arm .p { font-size: .875rem; font-weight: 600; color: var(--carey); }
 .nota { margin-top: 1.25rem; color: var(--gris); font-size: .9375rem; max-width: 62ch; }

@@ -1,36 +1,10 @@
-/* Sitio del paciente: WhatsApp, esquema de zonas, reserva en 3 pasos y "Mi plan". Usa store.js (R4) y ui.js (UI). */
+/* Sitio del paciente: WhatsApp, reserva en 3 pasos y "Mi plan". Usa store.js (R4) y ui.js (UI). */
 (function () {
   'use strict';
   var nombre1 = function (n) { return n.split(' ')[0]; }, WA = '522223520004', h = UI.h, $ = function (i) { return document.getElementById(i); };
 
   // WhatsApp con texto prellenado
   Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.getAttribute('data-wa')); });
-
-  /* ---------- esquema de zonas (SVG simple) ---------- */
-  (function () {
-    var svg = $('spine'), NS = 'http://www.w3.org/2000/svg';
-    function s(tag, at, par) { var e = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); }); (par || svg).appendChild(e); return e; }
-    function cx(y) { return 130 + 9 * Math.sin((y - 40) / 60); }
-    function vert(par, y, w, ht) { s('rect', { class: 'v', x: (cx(y) - w / 2).toFixed(1), y: y, width: w, height: ht, rx: 3 }, par); }
-    s('ellipse', { class: 'lin', cx: 130, cy: 30, rx: 21, ry: 25 });
-    var g = {};
-    ['Cuello', 'Hombro', 'Espalda'].forEach(function (z) { g[z] = s('g', { class: 'z', 'data-z': z }); });
-    var y, i;
-    for (i = 0; i < 7; i++) vert(g.Cuello, 62 + i * 12.5, 20, 9);
-    for (i = 0; i < 12; i++) vert(g.Espalda, 150 + i * 12.4, 26 + i * .7, 10);
-    for (i = 0; i < 5; i++) vert(g.Espalda, 308 + i * 18, 38, 13);
-    s('path', { class: 'lin', d: 'M56 150 Q92 138 126 146 M134 146 Q168 138 204 150' }, g.Hombro);
-    s('circle', { class: 'v', cx: 46, cy: 158, r: 14 }, g.Hombro); s('circle', { class: 'v', cx: 214, cy: 158, r: 14 }, g.Hombro);
-    s('text', { x: 46, y: 130, 'text-anchor': 'middle' }, g.Hombro).textContent = 'Hombro';
-    s('path', { class: 'lin', d: 'M146 98 H168' }, g.Cuello); s('text', { x: 172, y: 102 }, g.Cuello).textContent = 'Cuello';
-    s('path', { class: 'lin', d: 'M156 262 H178' }, g.Espalda); s('text', { x: 182, y: 266 }, g.Espalda).textContent = 'Espalda';
-    function marca(z, on) { g[z].classList.toggle('on', on); }
-    Array.prototype.forEach.call($('zlist').querySelectorAll('li'), function (li) {
-      var z = li.getAttribute('data-z');
-      ['mouseenter', 'focusin'].forEach(function (e) { li.addEventListener(e, function () { marca(z, true); }); });
-      ['mouseleave', 'focusout'].forEach(function (e) { li.addEventListener(e, function () { marca(z, false); }); });
-    });
-  })();
 
   /* ---------- reserva ---------- */
   var E = { paso: 1, zona: '', motivo: '', fecha: '', ini: null }, form = $('rf');

@@ -90,19 +90,11 @@ small { font-size: .8125rem; }
 .hero h1 span { display: block; }
 .hero-copy > p:not(.eyebrow) { max-width: 34ch; margin-top: 20px; color: #c4ceca; }
 .hero .actions { margin-top: 24px; }
-.rotor { min-width: 0; border: 1px solid #475051; border-radius: 8px; background: var(--dark-2); }
-.rotor figcaption { padding: 12px; border-bottom: 1px solid #475051; font-size: .9375rem; font-weight: 600; }
-.rotor-views { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); padding: 12px 8px; }
-.rotor-view { display: grid; grid-template-rows: auto 1fr; justify-items: center; align-items: center; gap: 4px; min-width: 0; }
-.rotor-view > span { color: #c4ceca; font: .75rem/1.5 var(--mono); text-align: center; }
-.rotor-view img, .rotor-view svg { display: block; width: 100%; height: auto; }
-.rotor-cutaway { border-left: 1px solid #475051; padding-inline: 4px; }
-.rotor-cutaway svg { max-width: 160px; }
-.rotor.is-braking .pad-left { transform: translateX(12px); }
-.rotor.is-braking .pad-right { transform: translateX(-12px); }
-.rotor-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; border-top: 1px solid #475051; padding: 12px; }
-.rotor-controls p { color: #c4ceca; font-size: .875rem; flex: 1 1 24ch; }
-.rotor-toggle[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+.rotor { min-width: 0; margin: 0; }
+.rotor-views { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 8px; }
+.rotor-views img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+.rotor-main { object-position: 70% 50%; }
+.rotor figcaption { padding-top: 8px; color: #c4ceca; font-size: .8125rem; }
 .track-band { background: #e9ede5; border-bottom: 1px solid #ccd3c8; }
 .track-inner { display: grid; align-items: center; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding-block: 16px; }
 .track-inner h2 { font-size: 1.125rem; }
@@ -136,7 +128,6 @@ legend { font-weight: 650; font-size: .875rem; padding: 0 0 8px; }
 .step .actions { margin-top: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   .btn { transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out); }
-  .rotor-pad { transition: transform 200ms var(--ease-out); }
   .step-enter { animation: step-in 220ms var(--ease-out); }
   .section-enter:not(:focus-within) { animation: section-in 320ms var(--ease-out); }
 }
@@ -343,7 +334,6 @@ legend { font-weight: 650; font-size: .875rem; padding: 0 0 8px; }
   .site-nav a { font-size: .9375rem; padding-inline: 8px; }
   .header-action { grid-column: 3; }
   .hero-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; padding-block: 48px; }
-  .rotor figcaption, .rotor-controls { padding-inline: 16px; }
   .track-inner { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
   .track-inner > a { grid-column: auto; }
   .section-heading { grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: end; }
@@ -367,8 +357,6 @@ legend { font-weight: 650; font-size: .875rem; padding: 0 0 8px; }
   .wrap { padding-inline: 36px; }
   .hero-layout { gap: 48px; padding-block: 64px; }
   .hero-copy > p:not(.eyebrow) { font-size: 1.125rem; }
-  .rotor figcaption, .rotor-controls { padding-inline: 20px; }
-  .rotor-views { padding: 16px; }
   .service-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .service-card { padding: 20px; }
   .tool-layout { gap: 56px; }

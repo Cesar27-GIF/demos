@@ -26,19 +26,6 @@
     <a class="btn primary small" href="#agenda" data-agenda="${item.id}" aria-label="Agendar servicio · ${item.name}">Agendar servicio</a>
   </article>`).join('');
 
-  const rotor = $('.rotor');
-  const brake = $('.rotor-toggle', rotor);
-  const rotorStatus = $('#rotor-status');
-  brake.addEventListener('click', () => {
-    const braking = rotor.classList.toggle('is-braking');
-    brake.setAttribute('aria-pressed', String(braking));
-    $('span', brake).textContent = braking ? 'Soltar freno' : 'Aplicar freno';
-    rotorStatus.textContent = braking
-      ? 'Las balatas presionan el disco por ambos lados.'
-      : 'Las balatas se separan al soltar el freno.';
-  });
-  brake.hidden = false;
-
   if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {

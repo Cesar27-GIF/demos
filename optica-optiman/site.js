@@ -114,19 +114,7 @@
   }
   ex();
 
-  /* ---------- armazones de ejemplo (dibujos lineales, sin fotos) ---------- */
-  var LENTE = {
-    redondo: 'M34 55a36 36 0 1 0 72 0a36 36 0 1 0 -72 0z', rect: 'M34 38a12 12 0 0 1 12-12h50a12 12 0 0 1 12 12v32a14 14 0 0 1-14 14H48a14 14 0 0 1-14-14z',
-    gato: 'M32 36q0-12 16-10l54 6q10 2 8 24q-4 28-36 28q-40 0-42-28z', aviador: 'M32 32q40-14 78 0q4 38-26 50q-42 6-52-50z', sport: 'M30 46a16 16 0 0 1 16-16h56a16 16 0 0 1 16 16v14a20 20 0 0 1-20 20H50a20 20 0 0 1-20-20z'
-  };
-  function marco(forma, trazo, sol, esc) {
-    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), a = (esc || 1);
-    s.setAttribute('viewBox', '0 0 240 110'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Dibujo de armazón ' + forma);
-    var g = '<g transform="translate(120 55) scale(' + a + ') translate(-120 -55)" fill="none" stroke="currentColor" stroke-width="' + trazo + '" stroke-linejoin="round" stroke-linecap="round">';
-    var L = '<path d="' + LENTE[forma] + '"' + (sol ? ' fill="currentColor" fill-opacity=".22"' : '') + '/><path d="M34 44L8 36"/>';
-    g += L + '<g transform="translate(240 0) scale(-1 1)">' + L + '</g><path d="M106 46q14-10 28 0"/></g>';
-    s.innerHTML = g; return s;
-  }
+  /* ---------- armazones de ejemplo (sin fotos individuales) ---------- */
   var CAT = [
     ['Clásicos', 5, false, 1, [['redondo', 'Redondo'], ['rect', 'Rectangular'], ['gato', 'Ojo de gato']]],
     ['Metálicos finos', 2, false, 1, [['aviador', 'Aviador'], ['redondo', 'Redondo'], ['rect', 'Rectangular']]],
@@ -140,7 +128,7 @@
       fil.appendChild(h('button', { type: 'button', class: 'fil', 'aria-pressed': String(cat === n), onclick: function () { cat = n; catalogo(); var b = fil.querySelector('[aria-pressed="true"]'); if (b) b.focus(); } }, n));
     });
     CAT.forEach(function (c) { if (cat !== 'Todos' && cat !== c[0]) return;
-      c[4].forEach(function (m, i) { rej.appendChild(h('article', { class: 'arm' }, marco(m[0], c[1], c[2], c[3]), h('h3', { text: m[1] + ' · ejemplo ' + (i + 1) }), h('p', { class: 'm', text: c[0] }), h('p', { class: 'p', text: 'Precio en sucursal' }))); });
+      c[4].forEach(function (m, i) { rej.appendChild(h('article', { class: 'arm' }, h('h3', { text: m[1] + ' · ejemplo ' + (i + 1) }), h('p', { class: 'm', text: c[0] }), h('p', { class: 'p', text: 'Precio en sucursal' }))); });
     });
   }
   catalogo();

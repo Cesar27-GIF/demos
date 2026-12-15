@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-<meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Demo RPM. Agenda un servicio, consulta un rango de precio y sigue tu orden de taller.">
   <meta name="theme-color" content="#191c1d">
   <title>RPM Mecánica Automotriz · Servicio y citas</title>
-  <link rel="stylesheet" href="rpm.css?v=3">
+  <link rel="stylesheet" href="rpm.css?v=4">
   <script defer src="rpm.js"></script>
   <script defer src="cliente.js"></script>
 </head>
@@ -32,26 +32,12 @@
           <p>Agenda el servicio de tu auto, estima el costo y sigue la reparación con tu folio.</p>
           <div class="actions"><a class="btn primary" href="#agenda" data-icon="calendar">Agendar cita</a><a class="btn dark-outline" href="#cotizador">Estimar un servicio</a></div>
         </div>
-        <figure class="rotor" aria-labelledby="rotor-caption">
-          <figcaption id="rotor-caption">Cómo trabaja un freno de disco</figcaption>
-          <div class="rotor-views" aria-hidden="true">
-            <div class="rotor-view"><span>Vista frontal</span><img src="disco.svg" width="320" height="280" alt=""></div>
-            <div class="rotor-view rotor-cutaway">
-              <span>Vista lateral</span>
-              <svg viewBox="0 0 160 200" width="160" height="200" fill="none" aria-hidden="true">
-                <path d="M12 100h136M80 12v176" stroke="#566061" stroke-dasharray="4 4"/>
-                <path d="M20 124V52q0-20 20-20h80q20 0 20 20v72" stroke="#6f7979" stroke-width="2"/>
-                <path d="M68 8h8v184h-8zm16 0h8v184h-8z" fill="#abb7b5"/>
-                <path d="M76 24h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8" stroke="#707c7c" stroke-width="2"/>
-                <g class="rotor-pad pad-left"><path d="M36 64h12v72H36z" fill="#7a6846"/><path d="M48 68h8v64h-8z" fill="#f2b84d"/></g>
-                <g class="rotor-pad pad-right"><path d="M112 64h12v72h-12z" fill="#7a6846"/><path d="M104 68h8v64h-8z" fill="#f2b84d"/></g>
-              </svg>
-            </div>
+        <figure class="rotor">
+          <div class="rotor-views">
+            <img class="rotor-main" src="https://images.unsplash.com/photo-1760317890314-e964ffd7e6a6?w=900&auto=format&q=70" width="900" height="601" alt="Disco de freno ranurado con pinza y birlos montado en un auto">
+            <img class="rotor-side" src="https://images.unsplash.com/photo-1643700973089-baa86a1ab9ee?w=600&auto=format&q=70" width="600" height="900" loading="lazy" alt="Mecánico revisando la parte baja de un auto elevado en un taller">
           </div>
-          <div class="rotor-controls">
-            <p id="rotor-status" role="status">Al frenar, las balatas en ámbar presionan ambos lados del disco.</p>
-            <button class="btn dark-outline rotor-toggle" type="button" aria-pressed="false" data-icon="brake" hidden><span>Aplicar freno</span></button>
-          </div>
+          <figcaption>Revisión de frenos y tren motriz · fotos ilustrativas</figcaption>
         </figure>
       </div>
     </section>
@@ -139,7 +125,7 @@
         <nav class="foot-nav" aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#cotizador">Cotizador</a><a href="seguimiento.html">Seguimiento</a></nav>
         <a class="foot-panel" href="admin.html"><span>Panel de taller</span><span data-icon="arrow"></span></a>
       </div>
-      <p class="foot-demo">DEMO · datos de ejemplo</p>
+      <p class="foot-demo">DEMO · datos de ejemplo · Fotos ilustrativas de Unsplash</p>
     </div>
   </footer>
 </body>
