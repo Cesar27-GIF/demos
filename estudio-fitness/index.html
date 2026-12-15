@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" data-preset="nova">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas</title>
+<link rel="stylesheet" href="estilos.css?v=2">
+<script src="estudio.js"></script>
+</head>
+<body>
+<a class="skip" href="#horario">Ir al horario</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <div class="switch"><span>Ver como</span><nav aria-label="Cambiar de estudio" data-switch="index.html"></nav></div>
+</div>
+<header class="site-head">
+  <a class="brand" href="#inicio"><span data-p="name"></span></a>
+  <nav class="site-nav" aria-label="Secciones">
+    <a href="#horario">Horario</a><a href="#paquetes">Paquetes</a><a href="#mis-reservas">Mis reservas</a><a href="#ubicacion">Ubicación</a>
+    <a class="nav-panel" data-link="admin.html" href="admin.html">Panel de recepción</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-p="kind"></p>
+      <h1 id="hero-title"></h1>
+      <p class="lead" data-p="lead"></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#horario"><span data-icon="calendar"></span>Reservar clase</a>
+        <a class="btn outline" href="#paquetes">Ver paquetes</a>
+      </div>
+      <p class="hero-note"><span data-icon="info"></span>Clases, coaches, cupos y precios son de ejemplo. Dirección y teléfono vienen de la ficha pública.</p>
+    </div>
+
+    <figure class="art art-reformer" aria-labelledby="cap-reformer">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Dibujo de un reformer de pilates visto de lado, con barra de pies, resortes, carro móvil y cuerdas">
+        <line class="a-floor" x1="20" y1="262" x2="460" y2="262"/>
+        <rect class="a-frame" x="56" y="236" width="20" height="26" rx="3"/><rect class="a-frame" x="404" y="236" width="20" height="26" rx="3"/>
+        <rect class="a-frame" x="48" y="224" width="384" height="14" rx="5"/>
+        <rect class="a-frame" x="56" y="132" width="14" height="92" rx="3"/><rect class="a-accent" x="40" y="122" width="52" height="10" rx="5"/>
+        <path class="a-spring" d="M70 200l10-10 12 20 12-20 12 20 12-20 12 20 10-10"/><path class="a-spring" d="M70 216l10-10 12 20 12-20 12 20 12-20 12 20 10-10" transform="translate(0 -4)"/>
+        <circle class="a-frame" cx="176" cy="219" r="5"/><circle class="a-frame" cx="320" cy="219" r="5"/>
+        <rect class="a-soft" x="150" y="192" width="196" height="22" rx="6"/>
+        <rect class="a-accent" x="156" y="180" width="140" height="12" rx="6"/>
+        <rect class="a-accent" x="306" y="168" width="40" height="12" rx="6"/><rect class="a-frame" x="290" y="168" width="8" height="12" rx="2"/>        <rect class="a-frame" x="416" y="124" width="12" height="100" rx="3"/><circle class="a-frame" cx="422" cy="116" r="10"/>
+        <path class="a-spring" d="M422 126l-12 40M422 126l12 40"/><circle class="a-ring" cx="410" cy="176" r="9"/><circle class="a-ring" cx="434" cy="176" r="9"/>
+        <g class="a-mark"><circle cx="226" cy="154" r="11"/><circle cx="104" cy="166" r="11"/><circle cx="66" cy="94" r="11"/><circle cx="452" cy="140" r="11"/>
+        <text x="226" y="158" text-anchor="middle">1</text><text x="104" y="170" text-anchor="middle">2</text><text x="66" y="98" text-anchor="middle">3</text><text x="452" y="144" text-anchor="middle">4</text></g>
+      </svg>
+      <figcaption id="cap-reformer"><ol><li>Carro móvil</li><li>Resortes</li><li>Barra de pies</li><li>Cuerdas</li></ol><span>Reformer de pilates, vista lateral</span></figcaption>
+    </figure>
+
+    <figure class="art art-barbell" aria-labelledby="cap-barbell">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Dibujo de una barra olímpica con discos y una kettlebell sobre el piso">
+        <line class="a-floor" x1="20" y1="262" x2="460" y2="262"/>
+        <rect class="a-frame" x="20" y="190" width="280" height="8" rx="4"/>
+        <rect class="a-plate" x="56" y="126" width="22" height="136" rx="4"/><rect class="a-plate2" x="80" y="146" width="16" height="96" rx="3"/><rect class="a-plate" x="98" y="166" width="12" height="56" rx="3"/><rect class="a-frame" x="112" y="186" width="8" height="16" rx="2"/>
+        <rect class="a-plate" x="242" y="126" width="22" height="136" rx="4"/><rect class="a-plate2" x="224" y="146" width="16" height="96" rx="3"/><rect class="a-plate" x="210" y="166" width="12" height="56" rx="3"/><rect class="a-frame" x="200" y="186" width="8" height="16" rx="2"/>
+        <path class="a-handle" d="M366 192c0-44 52-44 52 0"/><circle class="a-kb" cx="392" cy="222" r="40"/><rect class="a-frame" x="372" y="258" width="40" height="4" rx="2"/>
+        <g class="a-mark"><circle cx="34" cy="172" r="11"/><circle cx="67" cy="108" r="11"/><circle cx="392" cy="136" r="11"/>
+        <text x="34" y="176" text-anchor="middle">1</text><text x="67" y="112" text-anchor="middle">2</text><text x="392" y="140" text-anchor="middle">3</text></g>
+      </svg>
+      <figcaption id="cap-barbell"><ol><li>Barra olímpica</li><li>Discos</li><li>Kettlebell</li></ol><span>Barra con discos y kettlebell</span></figcaption>
+    </figure>
+  </section>
+
+  <div data-storage-notice></div>
+
+  <section class="block" id="horario" aria-labelledby="t-horario">
+    <header class="block-head"><div><h2 id="t-horario">Horario semanal</h2><p>Elige un día. Las clases son de ejemplo (DEMO).</p></div></header>
+    <div class="day-tabs" id="day-tabs" role="tablist" aria-label="Días con clases"></div>
+    <div class="filters" role="group" aria-label="Filtros de clases">
+      <label>Tipo<select id="f-type"></select></label>
+      <label>Coach<select id="f-coach"></select></label>
+      <label>Hora<select id="f-slot"><option value="">Todo el día</option><option value="am">Mañana (antes de 12:00)</option><option value="pm">Tarde y noche (12:00 en adelante)</option></select></label>
+    </div>
+    <p class="legend" aria-label="Qué significa cada estado">
+      <span class="chip ok" data-icon-chip="people">Lugares disponibles</span><span class="chip warn" data-icon-chip="hourglass">Lleno, con lista de espera</span><span class="chip muted" data-icon-chip="clock">Clase que ya empezó</span>
+    </p>
+    <div id="class-list" class="class-list" aria-live="polite"></div>
+  </section>
+
+  <section class="block" id="paquetes" aria-labelledby="t-paquetes">
+    <header class="block-head"><div><h2 id="t-paquetes">Paquetes y membresías</h2><p>Precios de ejemplo (DEMO). Los reales se confirman con el estudio.</p></div></header>
+    <div id="plans" class="plans"></div>
+  </section>
+
+  <section class="block" id="mis-reservas" aria-labelledby="t-mis">
+    <header class="block-head"><div><h2 id="t-mis">Mis reservas</h2><p id="mis-sub">Aquí aparecen tus clases y esperas.</p></div></header>
+    <div id="mine"></div>
+  </section>
+
+  <section class="block" id="ubicacion" aria-labelledby="t-ubi">
+    <header class="block-head"><div><h2 id="t-ubi">Ubicación y horario</h2></div></header>
+    <div class="location">
+      <div class="loc-info">
+        <p class="loc-line"><span data-icon="pin"></span><span data-p="address"></span></p>
+        <p class="loc-line"><span data-icon="phone"></span><span id="loc-phone"></span></p>
+        <p class="loc-line" id="loc-ig-line" hidden><span data-icon="message"></span><span data-p="ig"></span></p>
+        <p class="loc-line"><span data-icon="clock"></span><span data-p="hours"></span></p>
+        <p class="hero-note"><span data-icon="info"></span>Los horarios de clase de esta demo son de ejemplo; solo los días generales vienen de la ficha.</p>
+      </div>
+      <div class="map"><iframe id="map" title="Mapa de la dirección del estudio" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><span class="demo-tag">DEMO · datos de ejemplo</span><span>Demo de sistema de reservas. Sin logos ni fotos reales del negocio.</span></footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div></dialog>
+<div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button" class="btn outline compact">Deshacer</button></div>
+
+<script src="reserva.js"></script>
+</body>
+</html>

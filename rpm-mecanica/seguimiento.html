@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c1d">
+  <title>Seguimiento de orden · RPM Mecánica Automotriz</title>
+  <link rel="stylesheet" href="rpm.css">
+  <script defer src="rpm.js"></script>
+  <script defer src="seguimiento.js"></script>
+</head>
+<body data-page="seguimiento">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-head"><div class="wrap topbar">
+    <a class="brand" href="index.html" aria-label="RPM Mecánica Automotriz, inicio"><b>RPM</b><span>Mecánica<br>automotriz</span></a>
+    <nav class="site-nav" aria-label="Principal"><a href="index.html#servicios">Servicios</a><a href="index.html#cotizador">Cotizador</a><a href="seguimiento.html" aria-current="page">Seguimiento</a></nav>
+    <a class="btn primary header-action" href="index.html#agenda">Agendar cita</a>
+  </div></header>
+  <div class="demo-line"><div class="wrap"><span class="signal" aria-hidden="true"></span> DEMO · datos de ejemplo</div></div>
+  <p class="storage-notice" data-storage role="status" hidden></p>
+  <noscript><p class="storage-notice">Activa JavaScript para consultar tu orden.</p></noscript>
+  <main id="contenido" class="wrap section tracking">
+    <div class="section-heading"><div><p class="eyebrow">Servicio al cliente</p><h1>Seguimiento de orden</h1></div><p>Consulta el avance, revisa la inspección y autoriza el presupuesto con tu folio.</p></div>
+    <section class="surface lookup" aria-labelledby="buscar-orden"><h2 id="buscar-orden">Buscar por folio</h2>
+      <form id="folio-form" novalidate><div class="field"><label for="folio">Folio de servicio</label><input id="folio" aria-describedby="folio-error" placeholder="RPM-1043" maxlength="24" autocomplete="off" spellcheck="false" required><p class="field-error" id="folio-error" role="alert" hidden></p></div><button class="btn primary" type="submit" data-icon="search">Consultar folio</button></form>
+      <p class="lookup-demo">¿Quieres probar el flujo? <button class="text-btn mono" id="folio-demo" type="button">Usar RPM-1043</button></p>
+    </section>
+    <p id="folio-mensaje" class="notice" role="status">Ingresa un folio para ver el estado de tu vehículo.</p>
+    <section id="orden-publica" aria-label="Detalle de la orden" aria-busy="false" hidden></section>
+  </main>
+  <dialog class="order-dialog" id="aprobar-dialog" aria-labelledby="aprobar-title"><div class="dialog-inner"><h2 id="aprobar-title">Confirmar autorización</h2><p id="aprobar-copy"></p><div class="actions spread"><button type="button" class="btn outline" id="aprobar-cancelar">Cancelar</button><button type="button" class="btn primary" id="aprobar-confirmar">Autorizar presupuesto</button></div></div></dialog>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-inner">
+        <a class="brand" href="index.html" aria-label="RPM, inicio"><b>RPM</b><span>Mecánica<br>automotriz</span></a>
+        <nav class="foot-nav" aria-label="Pie de página"><a href="index.html#servicios">Servicios</a><a href="index.html#cotizador">Cotizador</a><a href="index.html#agenda">Agendar cita</a></nav>
+        <a class="foot-panel" href="admin.html"><span>Panel de taller</span><span data-icon="arrow"></span></a>
+      </div>
+      <p class="foot-demo">DEMO · datos de ejemplo</p>
+    </div>
+  </footer>
+</body>
+</html>

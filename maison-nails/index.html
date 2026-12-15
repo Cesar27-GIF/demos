@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe8">
+  <title>Reserva tu cita | Maison Nails &amp; Spa</title>
+  <link rel="stylesheet" href="estilos.css?v=4">
+  <script src="maison.js" defer></script>
+  <script src="reserva.js" defer></script>
+</head>
+<body class="booking-page">
+  <a class="skip-link" href="#reserva">Ir a la reserva</a>
+  <header class="booking-header" id="inicio" tabindex="-1">
+    <div class="booking-header-inner">
+      <a class="wordmark" href="index.html" aria-label="Maison Nails &amp; Spa, inicio">Maison<span>Nails &amp; Spa</span></a>
+      <span class="booking-demo">DEMO · datos de ejemplo</span>
+      <nav class="booking-nav" aria-label="Navegación principal">
+        <a class="header-link" href="#ubicacion">Ubicación</a>
+        <a class="header-link nav-reserve" href="#reserva">Reserva</a>
+        <a class="header-link" href="admin.html">Panel interno <span data-icon="north-east"></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="booking-cover" aria-labelledby="cover-title">
+      <div class="cover-intro">
+        <p class="cover-kicker">Estudio de uñas y spa</p>
+        <h1 id="cover-title">Reserva tu cita</h1>
+        <p class="cover-subtitle">Manicura, pedicura y rituales de spa para manos y pies.</p>
+        <a class="button primary cover-button" href="#reserva"><span id="cover-action">Elegir tratamiento</span> <span data-icon="right"></span></a>
+      </div>
+      <figure class="polish-figure">
+        <div class="polish-fan" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <figcaption>Gel, francés, acrílico y nail art <span>Ilustración</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="booking-shell" id="reserva" tabindex="-1">
+      <section class="booking-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Tu reserva</h2>
+        <div id="booking-summary"><p>Elige un servicio para empezar.</p></div>
+      </section>
+      <section class="booking-sheet" aria-label="Formulario de reserva" data-reveal>
+        <div class="storage-notice" data-storage-notice role="status"></div>
+        <nav id="booking-progress" aria-label="Pasos de la reserva"></nav>
+        <div id="booking-content"><p class="feedback feedback-loading" role="status">Cargando la carta de servicios…</p></div>
+        <div id="booking-announcement" class="sr-only" role="status"></div>
+        <noscript><p class="feedback error">Activa JavaScript para consultar horarios y reservar en esta demo.</p></noscript>
+      </section>
+    </div>
+
+    <section class="ubi" id="ubicacion" aria-labelledby="ubi-title" data-reveal>
+      <div class="ubi-inner">
+        <div class="ubi-info">
+          <p class="cover-kicker">Ubicación</p>
+          <h2 id="ubi-title">Plaza Vía Lomas, segundo piso</h2>
+          <address>Blvd. Lomas Nte. 5501, Local 106<br>Lomas de Angelópolis, Puebla</address>
+          <dl class="ubi-horario">
+            <div><dt>Lunes a viernes</dt><dd>10:00–19:00</dd></div>
+            <div><dt>Sábado</dt><dd>10:00–15:00</dd></div>
+            <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+          </dl>
+          <p class="ubi-nota">Horario según su ficha pública en Fresha (por confirmar con el estudio).</p>
+          <a class="button primary" href="https://www.google.com/maps/search/?api=1&amp;query=Plaza%20V%C3%ADa%20Lomas%2C%20Blvd.%20Lomas%20Nte.%205501%2C%20Lomas%20de%20Angel%C3%B3polis%2C%20Puebla" target="_blank" rel="noopener">Cómo llegar <span data-icon="north-east"></span></a>
+        </div>
+        <iframe class="ubi-mapa" title="Mapa de Plaza Vía Lomas, Lomas de Angelópolis" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Plaza%20V%C3%ADa%20Lomas%2C%20Blvd.%20Lomas%20Nte.%205501%2C%20Lomas%20de%20Angel%C3%B3polis%2C%20Puebla&amp;output=embed" width="600" height="320"></iframe>
+      </div>
+    </section>
+    <section class="booking-close" aria-labelledby="close-title" data-reveal>
+      <div class="booking-close-inner">
+        <div>
+          <h2 id="close-title">Haz un espacio para ti</h2>
+          <p>Consulta la carta y elige el horario de tu próxima visita.</p>
+        </div>
+        <a class="button close-button" href="#reserva"><span id="close-action">Ir a la reserva</span> <span data-icon="right"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="booking-footer">
+    <div class="booking-footer-inner">
+      <div>
+        <p class="footer-brand">Maison Nails &amp; Spa</p>
+        <p class="footer-note">DEMO · Las citas y los importes son de ejemplo.</p>
+      </div>
+      <nav aria-label="Enlaces del pie de página">
+        <a class="header-link" href="#inicio">Volver al inicio</a>
+        <a class="header-link" href="admin.html">Panel interno <span data-icon="north-east"></span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

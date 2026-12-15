@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241c19">
+  <title>Santóua · Panel de sala</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="comun.js?v=5" defer></script>
+  <script src="sala.js?v=5" defer></script>
+</head>
+<body class="admin">
+  <a class="salto" href="#area-sala">Saltar al panel</a>
+  <div class="sala-shell">
+    <aside class="lateral">
+      <a class="marca" href="admin.html">Santóua<span>Panel de sala</span></a>
+      <nav class="nav-sala" aria-label="Secciones del panel">
+        <a href="#sala" data-vista="sala" aria-current="page"><span data-icon="grid"></span>Sala</a>
+        <a href="#reservas" data-vista="reservas"><span data-icon="calendar"></span>Reservas</a>
+        <a href="#espera" data-vista="espera"><span data-icon="clock"></span>Espera</a>
+        <a href="#pedidos" data-vista="pedidos"><span data-icon="bag"></span>Pedidos</a>
+        <a href="#resumen" data-vista="resumen"><span data-icon="chart"></span>Resumen</a>
+      </nav>
+      <a class="salir-sala" href="index.html"><span data-icon="diagonal"></span>Sitio público</a>
+    </aside>
+    <main class="sala-main" id="area-sala" tabindex="-1">
+      <header class="sala-top"><p class="sello">DEMO · datos de ejemplo</p><a class="salir-movil" href="index.html">Sitio público <span data-icon="diagonal"></span></a></header>
+      <div class="aviso-almacen" role="status" hidden></div>
+      <div class="sala-contenido">
+        <div class="sala-cabecera">
+          <div><p id="dia-operativo" class="rotulo">Servicio de ejemplo</p><h1 id="titulo-sala" tabindex="-1">Servicio de sala</h1></div>
+          <div class="sala-controles">
+            <label class="campo">Fecha del servicio<input type="date" id="fecha-sala" required></label>
+            <label class="campo" id="control-turno">Turno<select id="turno-sala"><option value="primero">Primero · 18:00–20:59</option><option value="segundo">Segundo · 21:00–00:29</option></select></label>
+          </div>
+        </div>
+        <p class="mensaje-error" id="error-sala" role="alert" hidden></p>
+        <p id="cargando-sala" class="estado-vacio" role="status">Cargando servicio de ejemplo…</p>
+        <section class="panel ahora-panel" id="ahora-sala" aria-labelledby="titulo-ahora" hidden>
+          <div class="panel-cabecera"><div><h2 id="titulo-ahora" tabindex="-1">Ahora</h2><p class="muted">Próxima hora y grupos o pedidos pendientes</p></div></div>
+          <ul id="leyenda-ahora" class="leyenda" aria-label="Estados de las tareas de ahora" hidden></ul>
+          <div id="lista-ahora"></div>
+        </section>
+        <section class="panel guia-sala" id="guia-sala" aria-labelledby="titulo-guia" hidden>
+          <div><h2 id="titulo-guia">Cómo usar este panel</h2>
+            <ol><li>Mira «Ahora» para saber a quién atender.</li><li>Elige el botón de cada grupo o pedido para avanzar.</li><li>Si te equivocas, pulsa «Deshacer» en el aviso.</li></ol>
+          </div><button id="ocultar-guia" class="boton boton-secundario" type="button">Entendido</button>
+        </section>
+        <section id="vista-sala" aria-labelledby="titulo-sala" hidden>
+          <div id="indicadores" class="indicadores" aria-label="Indicadores del día"></div>
+          <div class="operacion">
+            <section class="panel plano-panel" aria-labelledby="titulo-plano">
+              <div class="panel-cabecera"><div><h2 id="titulo-plano">Plano de mesas</h2><p class="muted" id="capacidad-sala"></p></div><label class="campo campo-hora">Ver a las<select id="hora-plano"></select></label></div>
+              <ul id="leyenda-plano" class="leyenda" aria-label="Estados de mesas"></ul>
+              <div id="plano" class="plano"></div>
+              <p class="guia-plano">Pulsa una mesa para consultar su horario o atender al grupo.</p>
+            </section>
+            <section class="panel agenda-panel" aria-labelledby="titulo-agenda">
+              <div class="panel-cabecera"><div><h2 id="titulo-agenda">Agenda del turno</h2><p class="muted" id="total-agenda"></p></div><a href="#reservas" class="boton boton-secundario">Consultar reservas</a></div>
+              <ul id="leyenda-agenda" class="leyenda" aria-label="Estados de reservas"></ul>
+              <div id="agenda"></div>
+            </section>
+          </div>
+        </section>
+        <section id="vista-reservas" aria-labelledby="titulo-sala" hidden>
+          <div class="panel">
+            <div class="panel-cabecera"><div><h2>Reservas del turno</h2><p class="muted" id="total-reservas"></p></div><label class="campo">Estado<select id="filtro-reservas"><option value="todos">Todos</option></select></label></div>
+            <ul id="leyenda-reservas" class="leyenda" aria-label="Estados de reservas"></ul>
+            <div id="lista-reservas" class="registros"></div>
+          </div>
+        </section>
+        <section id="vista-espera" aria-labelledby="titulo-sala" hidden>
+          <div class="panel">
+            <div class="panel-cabecera"><div><h2>Grupos en espera</h2><p class="muted" id="total-espera"></p></div><button id="agregar-espera" class="boton boton-primario" type="button"><span data-icon="plus"></span> Añadir grupo</button></div>
+            <ul id="leyenda-espera" class="leyenda" aria-label="Estados de grupos en espera"></ul>
+            <div id="lista-espera" class="registros"></div>
+          </div>
+        </section>
+        <section id="vista-pedidos" aria-labelledby="titulo-sala" hidden>
+          <div class="panel">
+            <div class="panel-cabecera"><div><h2>Pedidos para recoger</h2><p class="muted" id="total-pedidos"></p></div><label class="campo">Estado<select id="filtro-pedidos"><option value="todos">Todos</option></select></label></div>
+            <ul id="leyenda-pedidos" class="leyenda" aria-label="Estados de pedidos"></ul>
+            <div id="lista-pedidos" class="registros"></div>
+          </div>
+        </section>
+        <section id="vista-resumen" aria-labelledby="titulo-sala" hidden>
+          <div id="indicadores-resumen" class="indicadores" aria-label="Indicadores del día"></div>
+          <div class="resumen-grilla">
+            <section class="panel"><div class="panel-cabecera"><h2>Reservas por turno</h2><a class="boton boton-primario" href="#reservas">Consultar reservas</a></div><div id="resumen-turnos" class="registros"></div></section>
+            <section class="panel"><div class="panel-cabecera"><h2>Resultados del servicio</h2><a class="boton boton-primario" href="#sala">Atender el servicio</a></div><div id="resumen-balance" class="registros"></div></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="detalle-sala" aria-labelledby="detalle-titulo">
+    <div class="dialogo-cabecera"><div><p class="rotulo" id="detalle-rotulo">Servicio de ejemplo</p><h2 id="detalle-titulo" tabindex="-1">Detalle</h2></div><form method="dialog"><button class="boton icono-boton" aria-label="Cerrar detalle" data-icon="close"></button></form></div>
+    <div id="detalle-contenido"></div>
+  </dialog>
+  <div id="avisos-sala" class="avisos" aria-label="Avisos de cambios"></div>
+  <p id="anuncio-sala" class="solo-lector" role="status"></p>
+  <noscript><p class="sin-js">Activa JavaScript para cargar el plano, las reservas, la espera y los pedidos de ejemplo.</p></noscript>
+</body>
+</html>

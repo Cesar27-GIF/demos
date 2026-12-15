@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo RPM. Agenda un servicio, consulta un rango de precio y sigue tu orden de taller.">
+  <meta name="theme-color" content="#191c1d">
+  <title>RPM Mecánica Automotriz · Servicio y citas</title>
+  <link rel="stylesheet" href="rpm.css?v=3">
+  <script defer src="rpm.js"></script>
+  <script defer src="cliente.js"></script>
+</head>
+<body data-page="cliente">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-head">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html" aria-label="RPM Mecánica Automotriz, inicio"><b>RPM</b><span>Mecánica<br>automotriz</span></a>
+      <nav class="site-nav" aria-label="Principal"><a href="#servicios">Servicios</a><a href="#cotizador">Cotizador</a><a href="seguimiento.html">Seguimiento</a><a href="#ubicacion">Ubicación</a></nav>
+      <a class="btn primary header-action" href="#agenda">Agendar cita</a>
+    </div>
+  </header>
+  <div class="demo-line"><div class="wrap"><span class="signal" aria-hidden="true"></span> DEMO · datos de ejemplo</div></div>
+  <p class="storage-notice" data-storage role="status" hidden></p>
+  <noscript><p class="storage-notice">Activa JavaScript para usar la agenda, el cotizador y el seguimiento.</p></noscript>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Taller mecánico en Puebla</p>
+          <h1 id="titulo">Mecánica con <span>diagnóstico claro</span></h1>
+          <p>Agenda el servicio de tu auto, estima el costo y sigue la reparación con tu folio.</p>
+          <div class="actions"><a class="btn primary" href="#agenda" data-icon="calendar">Agendar cita</a><a class="btn dark-outline" href="#cotizador">Estimar un servicio</a></div>
+        </div>
+        <figure class="rotor" aria-labelledby="rotor-caption">
+          <figcaption id="rotor-caption">Cómo trabaja un freno de disco</figcaption>
+          <div class="rotor-views" aria-hidden="true">
+            <div class="rotor-view"><span>Vista frontal</span><img src="disco.svg" width="320" height="280" alt=""></div>
+            <div class="rotor-view rotor-cutaway">
+              <span>Vista lateral</span>
+              <svg viewBox="0 0 160 200" width="160" height="200" fill="none" aria-hidden="true">
+                <path d="M12 100h136M80 12v176" stroke="#566061" stroke-dasharray="4 4"/>
+                <path d="M20 124V52q0-20 20-20h80q20 0 20 20v72" stroke="#6f7979" stroke-width="2"/>
+                <path d="M68 8h8v184h-8zm16 0h8v184h-8z" fill="#abb7b5"/>
+                <path d="M76 24h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8m-8 20h8" stroke="#707c7c" stroke-width="2"/>
+                <g class="rotor-pad pad-left"><path d="M36 64h12v72H36z" fill="#7a6846"/><path d="M48 68h8v64h-8z" fill="#f2b84d"/></g>
+                <g class="rotor-pad pad-right"><path d="M112 64h12v72h-12z" fill="#7a6846"/><path d="M104 68h8v64h-8z" fill="#f2b84d"/></g>
+              </svg>
+            </div>
+          </div>
+          <div class="rotor-controls">
+            <p id="rotor-status" role="status">Al frenar, las balatas en ámbar presionan ambos lados del disco.</p>
+            <button class="btn dark-outline rotor-toggle" type="button" aria-pressed="false" data-icon="brake" hidden><span>Aplicar freno</span></button>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="track-band" aria-labelledby="acceso-folio">
+      <div class="wrap track-inner" data-reveal><span class="icon-block" data-icon="clipboard" aria-hidden="true"></span><div><h2 id="acceso-folio">¿Tu auto ya está en el taller?</h2><p>Consulta el avance y autoriza el presupuesto con tu folio.</p></div><a class="btn primary" href="seguimiento.html" data-icon="arrow">Consultar mi orden</a></div>
+    </section>
+    <section class="wrap section" id="servicios" aria-labelledby="servicios-title">
+      <div class="section-heading" data-reveal><h2 id="servicios-title">¿Qué necesita tu auto?</h2><p>Elige un servicio para empezar tu cita.</p></div>
+      <div class="service-grid" id="servicios-lista"></div>
+    </section>
+    <section class="booking-section" id="agenda" aria-labelledby="agenda-title">
+      <div class="wrap section tool-layout">
+        <div class="tool-intro" data-reveal><h2 id="agenda-title">Reserva tu visita</h2><p>Elige el servicio y un horario disponible. La cita queda registrada en esta demo.</p><div class="mini-note"><span data-icon="clock" aria-hidden="true"></span><span>Horarios en hora de Puebla</span></div></div>
+        <div class="surface tool-card">
+          <ol class="stepper" id="agenda-pasos" aria-label="Pasos de la cita"><li aria-current="step"><span>1</span> Vehículo</li><li><span>2</span> Horario</li><li><span>3</span> Confirmar</li></ol>
+          <section class="booking-summary" aria-labelledby="agenda-resumen-title">
+            <h3 id="agenda-resumen-title">Tu cita</h3><dl id="agenda-resumen" class="facts"></dl>
+          </section>
+          <form id="agenda-form" novalidate>
+            <div class="step" data-step="1">
+              <h3 tabindex="-1">Servicio y vehículo</h3>
+              <div class="field"><label for="agenda-servicio">Servicio</label><select id="agenda-servicio" aria-describedby="agenda-servicio-error" required></select><p id="agenda-servicio-error" class="field-error" role="alert" hidden></p></div>
+              <div class="two">
+                <div class="field"><label for="agenda-auto">Marca y modelo</label><input id="agenda-auto" aria-describedby="agenda-auto-error" maxlength="48" placeholder="Ej. Nissan Versa" required><p id="agenda-auto-error" class="field-error" role="alert" hidden></p></div>
+                <div class="field"><label for="agenda-anio">Año</label><input id="agenda-anio" aria-describedby="agenda-anio-error" type="number" inputmode="numeric" min="1980" max="2028" placeholder="2021" required><p id="agenda-anio-error" class="field-error" role="alert" hidden></p></div>
+              </div>
+              <div class="actions end"><button class="btn primary" type="submit">Ver horarios</button></div>
+            </div>
+            <div class="step" data-step="2" hidden>
+              <h3 tabindex="-1">Día y hora</h3>
+              <fieldset id="agenda-dia" aria-describedby="agenda-dia-error"><legend>Día de la visita</legend><div class="date-grid" id="agenda-dias"></div><p id="agenda-dia-error" class="field-error" role="alert" hidden></p></fieldset>
+              <fieldset id="agenda-hora" aria-describedby="agenda-hora-error"><legend>Hora de llegada</legend><div id="agenda-horas" aria-busy="false"></div><p id="agenda-hora-error" class="field-error" role="alert" hidden></p></fieldset>
+              <div class="actions spread"><button class="btn outline" type="button" data-back="1">Atrás</button><button class="btn primary" type="submit">Revisar cita</button></div>
+            </div>
+            <div class="step" data-step="3" hidden>
+              <h3 tabindex="-1">Confirma la cita</h3>
+              <p>Revisa el servicio, el vehículo y el horario de arriba. Escribe un nombre para guardar la cita DEMO.</p>
+              <div class="field"><label for="agenda-nombre">Nombre de ejemplo</label><input id="agenda-nombre" aria-describedby="agenda-nombre-error" maxlength="48" placeholder="Ej. Alex Demo" required><p id="agenda-nombre-error" class="field-error" role="alert" hidden></p></div>
+              <div class="actions spread"><button class="btn outline" type="button" data-back="2">Atrás</button><button class="btn primary" type="submit">Confirmar cita</button></div>
+            </div>
+          </form>
+          <div id="agenda-exito" class="step" hidden></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section tool-layout" id="cotizador" aria-labelledby="cotizador-title">
+      <div class="tool-intro" data-reveal><h2 id="cotizador-title">Estima el servicio</h2><p>Obtén un rango de ejemplo. El presupuesto definitivo se presenta después de revisar tu vehículo.</p></div>
+      <div class="surface tool-card quote-tool">
+        <form id="cot-form" novalidate><div class="two">
+          <div class="field"><label for="cot-servicio">Servicio</label><select required id="cot-servicio" aria-describedby="cot-servicio-error"></select><p class="field-error" id="cot-servicio-error" role="alert" hidden></p></div>
+          <div class="field"><label for="cot-tipo">Tipo de vehículo</label><select required id="cot-tipo" aria-describedby="cot-tipo-error"><option value="">Selecciona un tipo</option><option value="auto">Auto compacto o sedán</option><option value="suv">SUV o crossover</option><option value="pickup">Pickup</option></select><p class="field-error" id="cot-tipo-error" role="alert" hidden></p></div>
+        </div><button class="btn primary" type="submit" data-icon="calculator">Calcular rango</button></form>
+        <div class="quote-result" id="cot-resultado" role="status"><p>Selecciona un servicio y un tipo de vehículo para ver el rango DEMO.</p></div>
+        <a id="cot-agendar" class="btn primary" href="#agenda" hidden>Agendar este servicio</a>
+      </div>
+    </section>
+    <section class="ubi" id="ubicacion" aria-labelledby="ubi-title">
+      <div class="wrap ubi-inner" data-reveal>
+        <div class="ubi-info">
+          <p class="eyebrow">Ubicación</p>
+          <h2 id="ubi-title">Barrio de Santiago, Puebla</h2>
+          <address>Cerrada 23 Sur 2105<br>Barrio de Santiago, Puebla</address>
+          <ul class="ubi-datos">
+            <li><span>Lunes a viernes</span><b>8:00–19:00</b></li>
+            <li><span>Sábado</span><b>9:00–15:00</b></li>
+            <li><span>Domingo</span><b>Cerrado</b></li>
+            <li><span>Recolección y entrega</span><b>Sin costo, según su sitio web</b></li>
+          </ul>
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Cerrada%2023%20Sur%202105%2C%20Barrio%20de%20Santiago%2C%20Puebla" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <iframe class="ubi-mapa" title="Mapa del taller en Barrio de Santiago, Puebla" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Cerrada%2023%20Sur%202105%2C%20Barrio%20de%20Santiago%2C%20Puebla&amp;output=embed" width="600" height="320"></iframe>
+      </div>
+    </section>
+    <section class="closing" aria-labelledby="cierre-title">
+      <div class="wrap closing-inner" data-reveal>
+        <div><h2 id="cierre-title">¿Cuándo te queda bien traer tu auto?</h2><p>Elige un horario y guarda tu folio para consultar la cita.</p></div>
+        <a class="btn primary" href="#agenda" data-icon="calendar">Agendar cita</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-inner">
+        <a class="brand" href="index.html" aria-label="RPM, inicio"><b>RPM</b><span>Mecánica<br>automotriz</span></a>
+        <nav class="foot-nav" aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#cotizador">Cotizador</a><a href="seguimiento.html">Seguimiento</a></nav>
+        <a class="foot-panel" href="admin.html"><span>Panel de taller</span><span data-icon="arrow"></span></a>
+      </div>
+      <p class="foot-demo">DEMO · datos de ejemplo</p>
+    </div>
+  </footer>
+</body>
+</html>

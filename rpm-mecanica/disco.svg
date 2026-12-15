@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" fill="none">
+  <defs>
+    <g id="bolt">
+      <circle cy="-34" r="7" fill="#242a2a" stroke="#8d9998" stroke-width="2"/>
+      <path d="M-3-36h6" stroke="#596463"/>
+    </g>
+    <g id="vent">
+      <path d="M0-126v6M-10-125l-1 6M10-125l1 6" stroke="#53605f"/>
+    </g>
+  </defs>
+  <path d="M16 140h288M152 4v272" stroke="#566061" stroke-dasharray="4 4"/>
+  <g transform="translate(152 140)">
+    <circle cy="4" r="128" fill="#394344" stroke="#70807f" stroke-width="2"/>
+    <circle r="128" fill="#879493" stroke="#c2cdca" stroke-width="2"/>
+    <circle r="119" fill="#a2adab" stroke="#556161" stroke-width="2"/>
+    <circle r="114" stroke="#667372"/><circle r="109" stroke="#bfc9c7"/>
+    <circle r="104" stroke="#7b8887"/><circle r="100" stroke="#c2cdca"/>
+    <circle r="95" stroke="#7b8887"/><circle r="91" stroke="#bfc9c7"/>
+    <circle r="85" fill="#8a9795" stroke="#596766" stroke-width="2"/>
+    <circle r="77" fill="#475353" stroke="#c0cbc9" stroke-width="2"/>
+    <circle r="70" fill="#647170" stroke="#27302f" stroke-width="2"/>
+    <circle r="57" stroke="#aebbb8" stroke-dasharray="4 4"/>
+    <use href="#vent"/><use href="#vent" transform="rotate(30)"/><use href="#vent" transform="rotate(60)"/>
+    <use href="#vent" transform="rotate(90)"/><use href="#vent" transform="rotate(120)"/><use href="#vent" transform="rotate(150)"/>
+    <use href="#vent" transform="rotate(180)"/><use href="#vent" transform="rotate(210)"/><use href="#vent" transform="rotate(240)"/>
+    <use href="#vent" transform="rotate(270)"/><use href="#vent" transform="rotate(300)"/><use href="#vent" transform="rotate(330)"/>
+    <circle r="23" fill="#222728" stroke="#c2cdca" stroke-width="3"/>
+    <circle r="18" stroke="#758280"/>
+    <path d="M-10 0h20M0-10v20" stroke="#889594"/>
+    <use href="#bolt"/><use href="#bolt" transform="rotate(72)"/><use href="#bolt" transform="rotate(144)"/>
+    <use href="#bolt" transform="rotate(216)"/><use href="#bolt" transform="rotate(288)"/>
+  </g>
+  <path d="M243 88l28 4 17 20v56l-17 20-28 4-12-20v-64z" fill="#554a39" stroke="#d5a954" stroke-width="2"/>
+  <path d="M244 100l24 4 12 12v48l-12 12-24 4-5-12v-56z" fill="#a98b54" stroke="#252a2a" stroke-width="2"/>
+  <path d="M247 116h13v48h-13z" fill="#f2b84d"/>
+  <path d="M268 120v40M280 124h23m-23 32h23" stroke="#f2b84d" stroke-width="2"/>
+</svg>

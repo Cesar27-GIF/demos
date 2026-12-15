@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241c19">
+  <meta name="description" content="Demo de carta digital, reservas y pedidos para llevar de Santóua gastrobar.">
+  <title>Santóua · Carta y reservas</title>
+  <link rel="stylesheet" href="estilos.css?v=5">
+  <script src="comun.js?v=5" defer></script>
+  <script src="cliente.js?v=5" defer></script>
+</head>
+<body class="publico">
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera-publica" id="inicio">
+    <div class="ancho barra-publica">
+      <a class="marca" href="#inicio">Santóua<span>Gastrobar</span></a>
+      <nav class="nav-publica" aria-label="Principal">
+        <a class="nav-enlace" href="#carta">Carta</a>
+        <a class="nav-enlace" href="#ubicacion">Ubicación</a>
+        <button class="nav-enlace nav-pedido" type="button" id="abrir-pedido" data-icon="bag" aria-haspopup="dialog" aria-controls="pedido">Para llevar <span id="cantidad-pedido" hidden></span></button>
+        <a class="boton boton-contorno" href="#reservar">Reservar <span data-icon="arrow"></span></a>
+      </nav>
+    </div>
+  </header>
+  <div class="aviso-almacen" role="status" hidden></div>
+  <main id="contenido" tabindex="-1">
+    <section class="portada" aria-labelledby="titulo">
+      <div class="ancho portada-grilla">
+        <div class="portada-texto">
+          <p class="portada-demo">DEMO · datos de ejemplo</p>
+          <h1 id="titulo">La noche <br><span>se sirve</span></h1>
+          <p class="bajada">Platos al centro y una mesa para quedarte un rato.</p>
+          <div class="acciones-portada">
+            <a class="boton boton-claro" href="#reservar">Reservar mesa <span data-icon="arrow"></span></a>
+            <a class="enlace-portada" href="#carta">Ver la carta <span data-icon="down"></span></a>
+          </div>
+        </div>
+        <figure class="mesa-portada">
+          <img class="mesa-ilustrada" src="mesa.svg?v=3" width="640" height="432" alt="Barra vista desde arriba con una copa coupé con rueda de limón, un vaso corto con hielo y cáscara de naranja, coctelera, medidor y una vela">
+          <figcaption class="mesa-leyenda">
+            <span>Coctelería de autor</span>
+            <small>Ilustración</small>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="carta" id="carta" aria-labelledby="titulo-carta">
+      <div class="ancho">
+        <div class="carta-cabecera" data-entrada>
+          <div><p class="rotulo">Muestra de su carta publicada · precios por confirmar</p><h2 id="titulo-carta">La carta</h2></div>
+          <p>Elige un plato, consulta sus ingredientes o arma un pedido para recoger.</p>
+        </div>
+        <div class="catalogo">
+          <div class="categorias" role="group" aria-label="Categorías de la carta">
+            <button type="button" data-categoria="Todas" aria-pressed="true">Toda la carta</button>
+            <button type="button" data-categoria="Entradas" aria-pressed="false">Entradas</button>
+            <button type="button" data-categoria="Bebidas" aria-pressed="false">Bebidas</button>
+          </div>
+          <div class="filtros-carta" role="search" aria-label="Buscar y filtrar platos">
+            <label class="campo campo-busqueda">Buscar plato o ingrediente<span class="con-icono"><span data-icon="search"></span><input id="buscar" type="search" placeholder="Ej. atún, queso o jamaica"></span></label>
+            <label class="campo">Excluir alérgeno<select id="alergeno"><option value="">Cualquiera</option></select></label>
+            <label class="campo">Etiqueta<select id="etiqueta"><option value="">Todas las etiquetas</option></select></label>
+          </div>
+          <div class="barra-resultados"><p class="muted" id="total-platos" role="status"></p><button type="button" class="boton-texto" id="limpiar-filtros" hidden>Limpiar filtros</button></div>
+          <div id="platos" class="platos" aria-busy="true"><p class="estado-vacio" role="status">Cargando la carta…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservar" id="reservar" aria-labelledby="titulo-reservar">
+      <div class="ancho reserva-grilla">
+        <div class="reserva-intro" data-entrada>
+          <p class="rotulo">Reservas de ejemplo</p>
+          <h2 id="titulo-reservar">Una mesa <br>para la noche</h2>
+          <p>Elige cuándo venir y en qué zona sentarte. Cada mesa se reserva durante 90 minutos en esta demo.</p>
+          <dl class="zonas-publicas">
+            <div><dt>Salón</dt><dd>Mesas para grupos de 1 a 6</dd></div>
+            <div><dt>Terraza</dt><dd>Mesas para grupos de 1 a 4</dd></div>
+          </dl>
+        </div>
+        <div class="reserva-panel" id="reserva-app" tabindex="-1">
+          <ol class="pasos" aria-label="Pasos de la reserva">
+            <li aria-current="step"><span>1</span> Mesa</li><li><span>2</span> Datos</li><li><span>3</span> Confirmación</li>
+          </ol>
+          <div id="reserva-resumen" class="reserva-resumen" role="status"><strong>Tu selección</strong><p id="reserva-seleccion">Elige una fecha, una zona y un horario.</p></div>
+          <div id="paso-mesa" class="reserva-paso">
+            <h3 tabindex="-1">Busca una mesa</h3>
+            <div class="criterios">
+              <div class="campo-fecha"><label class="campo">Fecha<input id="fecha-reserva" type="date" aria-describedby="fecha-error" required></label><p id="fecha-error" class="error-campo" role="alert" hidden></p></div>
+              <label class="campo">Personas<select id="personas" name="personas"><option value="1">1 persona</option><option value="2" selected>2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option></select></label>
+              <div><label class="campo">Zona<select id="zona" aria-describedby="zona-error"><option value="todas">Cualquier zona</option><option value="salon">Salón</option><option value="terraza">Terraza</option></select></label><p id="zona-error" class="error-campo" role="alert" hidden></p></div>
+            </div>
+            <fieldset class="turnos-publicos" aria-describedby="hora-error"><legend>Horarios de ejemplo</legend><p class="muted" id="reserva-estado" role="status">Consultando mesas…</p><p id="hora-error" class="error-campo" role="alert" tabindex="-1" hidden></p><div id="horarios" class="horarios" aria-busy="true"></div></fieldset>
+            <button class="boton boton-primario" id="continuar-reserva" type="button" disabled>Continuar a tus datos <span data-icon="arrow"></span></button>
+            <details id="espera-opcion" hidden><summary>Apuntarme a la lista de espera</summary><div class="espera-opcion"><label class="campo">Hora deseada<select id="hora-espera"></select></label><button class="boton boton-secundario" type="button" id="continuar-espera">Dar mis datos para la espera</button></div></details>
+          </div>
+          <div id="paso-datos" class="reserva-paso" hidden>
+            <h3 tabindex="-1" id="titulo-datos">¿A nombre de quién?</h3>
+            <form id="form-reserva" novalidate>
+              <div><label class="campo">Nombre de ejemplo<input id="nombre-reserva" maxlength="60" placeholder="Ej. Mariana Solís" aria-describedby="nombre-reserva-error" required></label><p id="nombre-reserva-error" class="error-campo" role="alert" hidden></p></div>
+              <label class="campo">Nota de ejemplo <span class="muted">(opcional)</span><textarea id="nota-reserva" rows="2" maxlength="160" placeholder="Ej. Preferimos una mesa tranquila"></textarea></label>
+              <p class="mensaje-error" id="reserva-error" role="alert" hidden></p>
+              <div class="acciones-form"><button class="boton boton-secundario" id="volver-horas" type="button" aria-label="Atrás a elegir mesa">Atrás</button><button class="boton boton-primario" id="confirmar-reserva" type="submit">Confirmar reserva</button></div>
+            </form>
+          </div>
+          <div id="paso-confirmacion" class="reserva-paso" hidden>
+            <h3 tabindex="-1" id="titulo-confirmado">Tu mesa está reservada</h3>
+            <div id="reserva-folio" class="reserva-folio"></div>
+            <div><h4>Qué sigue</h4><p id="reserva-explicacion"></p></div>
+            <label class="campo">Mensaje para WhatsApp<textarea id="texto-whatsapp" rows="4" readonly></textarea></label>
+            <div class="acciones-form"><button class="boton boton-secundario" id="nueva-reserva" type="button">Nueva consulta</button><a class="boton boton-primario" id="whatsapp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span data-icon="diagonal"></span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ubi" id="ubicacion" aria-labelledby="ubi-title">
+      <div class="ancho" data-entrada>
+        <div class="ubi-grid">
+          <div class="ubi-texto">
+            <h2 id="ubi-title">En el Centro de Puebla</h2>
+            <address>Av. 2 Sur 1103, Centro, Puebla</address>
+            <p class="ubi-intro">Desayunos de 9:00 a 14:00. Comidas y cenas desde las 14:00, todos los días.</p>
+            <a class="boton boton-contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%202%20Sur%201103%2C%20Centro%2C%20Puebla" target="_blank" rel="noopener">Cómo llegar <span data-icon="arrow"></span></a>
+          </div>
+          <iframe class="ubi-mapa" title="Mapa de Santóua en el Centro de Puebla" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?q=Av.%202%20Sur%201103%2C%20Centro%2C%20Puebla&amp;output=embed" width="600" height="320"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="cierre" aria-labelledby="titulo-cierre">
+      <div class="ancho cierre-contenido" data-entrada>
+        <div>
+          <h2 id="titulo-cierre">¿Salón o terraza?</h2>
+          <p>Consulta los horarios de ejemplo y elige dónde sentarte.</p>
+        </div>
+        <a class="boton boton-claro" href="#reserva-app">Ir a reservas <span data-icon="arrow"></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="pie-publico">
+    <div class="ancho pie-contenido">
+      <a class="marca" href="#inicio">Santóua<span>Gastrobar</span></a>
+      <nav class="pie-enlaces" aria-label="Pie de página">
+        <a href="#carta">Carta</a>
+        <a href="admin.html">Panel de sala <span data-icon="diagonal"></span></a>
+        <a href="#inicio">Volver arriba <span data-icon="up"></span></a>
+      </nav>
+      <p>DEMO · datos de ejemplo</p>
+    </div>
+  </footer>
+
+  <dialog id="pedido" aria-labelledby="titulo-pedido">
+    <div class="dialogo-cabecera"><div><p class="rotulo">DEMO · Pedido de ejemplo</p><h2 id="titulo-pedido">Para llevar</h2></div><form method="dialog"><button id="cerrar-pedido" class="boton icono-boton" aria-label="Cerrar pedido" data-icon="close"></button></form></div>
+    <div id="detalle-pedido"></div>
+    <form id="form-pedido" novalidate hidden>
+      <div><label class="campo">Nombre de ejemplo<input id="nombre-pedido" maxlength="60" placeholder="Ej. Pablo Luna" aria-describedby="nombre-pedido-error" required></label><p id="nombre-pedido-error" class="error-campo" role="alert" hidden></p></div>
+      <p class="muted">Recogida simulada. El pedido aparecerá en el panel de sala.</p>
+      <p class="mensaje-error" id="pedido-error" role="alert" hidden></p>
+      <button class="boton boton-primario" type="submit">Registrar pedido <span data-icon="arrow"></span></button>
+    </form>
+    <p id="pedido-resultado" class="reserva-resumen" role="status" tabindex="-1" hidden></p>
+  </dialog>
+  <div id="avisos-publico" class="avisos" aria-label="Avisos de cambios"><p class="solo-lector" id="anuncio-publico" role="status"></p></div>
+  <noscript><p class="sin-js">Activa JavaScript para cargar la carta, buscar mesas y hacer pedidos de ejemplo.</p></noscript>
+</body>
+</html>

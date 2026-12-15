@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" data-preset="muelita">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda tu cita</title>
+<link rel="stylesheet" href="estilos.css?v=1">
+<script src="clinica.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <div class="switch"><span>Ver como</span><nav aria-label="Cambiar de consultorio" data-switch="index.html"></nav></div>
+</div>
+<header class="site-head">
+  <span class="brand"><span data-p="short"></span><small data-p="doctor"></small></span>
+  <nav class="site-nav" aria-label="Secciones">
+    <a href="#servicios">Servicios</a>
+    <a href="#agendar">Agendar cita</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a class="nav-panel" data-link="admin.html" href="admin.html">Ver panel del consultorio</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div data-storage-notice></div>
+  <section class="hero" aria-labelledby="t-hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-p="kind"></p>
+      <h1 id="t-hero" data-p="name"></h1>
+      <p class="lead" data-p="lead"></p>
+      <div class="hero-cta">
+        <a class="btn primary big" href="#agendar"><span data-icon="calendar"></span>Agendar cita</a>
+        <a class="btn outline big" href="#ubicacion"><span data-icon="pin"></span>Ver ubicación</a>
+      </div>
+      <p class="meta">Horarios de cita y precios de esta página son de ejemplo (DEMO). Teléfono del consultorio: [POR CONFIRMAR].</p>
+    </div>
+    <div class="hero-art" data-art></div>
+  </section>
+
+  <section class="band" id="servicios" aria-labelledby="t-serv">
+    <h2 id="t-serv" class="sec-title">Servicios</h2>
+    <p class="meta">Los servicios con etiqueta Real vienen de la ficha pública del consultorio. Los demás, descripciones y precios son DEMO.</p>
+    <ul class="cards" id="services"></ul>
+  </section>
+
+  <section class="band" id="agendar" aria-labelledby="t-ag">
+    <h2 id="t-ag" class="sec-title">Agenda tu cita</h2>
+    <form id="form" class="form" novalidate>
+      <fieldset id="f-sede"><legend><span class="n">1</span>Sede</legend><div id="sede-opts" class="opts"></div></fieldset>
+      <fieldset id="f-type"><legend><span class="n">2</span>Tipo de consulta</legend><div id="type-opts" class="opts"></div><div id="type-note" class="note" hidden></div></fieldset>
+      <fieldset id="f-kind"><legend><span class="n">3</span>Paciente</legend>
+        <div class="opts two">
+          <label class="radio"><input type="radio" name="kind" value="nuevo" checked><span>Paciente nuevo</span></label>
+          <label class="radio"><input type="radio" name="kind" value="recurrente"><span>Paciente recurrente</span></label>
+        </div>
+      </fieldset>
+      <fieldset id="f-when"><legend><span class="n">4</span>Día y hora</legend>
+        <div id="days" class="days" role="group" aria-label="Día"></div>
+        <div id="slots" class="slots" role="group" aria-label="Hora"></div>
+      </fieldset>
+      <fieldset id="f-who"><legend><span class="n">5</span>Tus datos</legend>
+        <div class="field" id="name-field"><label for="name">Nombre completo</label><input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-err"><p class="field-err" id="name-err" hidden></p></div>
+        <div class="field"><label for="phone">Teléfono (10 dígitos)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="555 010 1000" aria-describedby="phone-err"><p class="field-err" id="phone-err" hidden></p></div>
+        <p class="meta" id="kind-hint"></p>
+      </fieldset>
+      <p id="err" class="err" role="alert" hidden></p>
+      <button class="btn primary big" type="submit" id="submit"><span data-icon="calendar"></span>Agendar cita</button>
+    </form>
+    <div id="done" class="done" tabindex="-1" hidden></div>
+  </section>
+
+  <section class="band" id="preguntas" aria-labelledby="t-faq">
+    <h2 id="t-faq" class="sec-title">Preguntas frecuentes</h2>
+    <div id="faq" class="faq"></div>
+  </section>
+
+  <section class="band" id="ubicacion" aria-labelledby="t-ubi">
+    <h2 id="t-ubi" class="sec-title">Ubicación</h2>
+    <div id="map-tabs" class="opts" role="group" aria-label="Sede del mapa"></div>
+    <div class="map-wrap">
+      <div class="map-info" id="map-info"></div>
+      <iframe id="map" title="Mapa de la sede" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><p>DEMO · datos de ejemplo. Nombre, doctor o doctora y direcciones vienen de la ficha pública; teléfono, horarios y precios están por confirmar. Sin reseñas ni calificaciones.</p></footer>
+<div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button" class="btn outline compact">Deshacer</button></div>
+<script src="reserva.js"></script>
+</body>
+</html>

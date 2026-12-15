@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191c1d">
+  <title>Panel de taller · RPM Mecánica Automotriz</title>
+  <link rel="stylesheet" href="rpm.css?v=2">
+  <script defer src="rpm.js?v=2"></script>
+  <script defer src="admin.js?v=2"></script>
+</head>
+<body class="admin" data-page="admin">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="admin-rail">
+    <a class="brand" href="admin.html" aria-label="RPM, panel del taller"><b>RPM</b><span>Panel de<br>taller</span></a>
+    <nav aria-label="Operación del taller"><a href="#tablero" data-view="tablero" data-icon="board">Órdenes</a><a href="#bahias" data-view="bahias" data-icon="garage">Rampas</a><a href="#agenda-interna" data-view="agenda-interna" data-icon="calendar">Agenda</a></nav>
+    <div class="rail-exit"><a href="index.html" data-icon="link">Sitio de clientes</a></div>
+  </aside>
+  <div class="admin-work">
+    <header class="admin-head"><span><span class="signal" aria-hidden="true"></span> DEMO · datos de ejemplo</span><a href="index.html">Sitio de clientes</a></header>
+    <p class="storage-notice" data-storage role="status" hidden></p>
+    <noscript><p class="storage-notice">Activa JavaScript para operar el panel.</p></noscript>
+    <main id="contenido" class="admin-main">
+      <div class="admin-title"><div><p class="eyebrow">Operación del taller</p><h1 id="admin-title">Tablero de órdenes</h1></div><p class="date-stamp" id="fecha-panel"></p></div>
+      <div id="admin-status" class="sr-only" role="status">Cargando operación del taller.</div>
+      <p id="admin-error" class="notice error" role="alert" hidden></p>
+      <section class="now surface" aria-labelledby="ahora-title"><div class="pane-head"><div><h2 id="ahora-title">Ahora</h2><p>Citas de la próxima hora y trabajo pendiente.</p></div></div><div id="ahora-lista" aria-busy="true"><p class="notice">Cargando pendientes…</p></div></section>
+      <section class="panel-help surface" id="panel-ayuda" aria-labelledby="ayuda-title" hidden>
+        <h2 id="ayuda-title">Cómo usar este panel</h2>
+        <ol><li>Empieza por Ahora y atiende las llegadas y órdenes pendientes.</li><li>Usa el botón ámbar de la tarjeta para seguir con el trabajo.</li><li>Abre el detalle para editar la revisión, el presupuesto o la rampa.</li></ol>
+        <button type="button" class="btn outline small" id="ayuda-descartar">Entendido</button>
+      </section>
+      <section class="summary" aria-labelledby="resumen-title"><h2 id="resumen-title">Resumen del taller</h2><div class="metric-grid" id="resumen-dia" aria-busy="true"><p class="notice">Cargando resumen…</p></div></section>
+      <section class="admin-pane" id="tablero" aria-labelledby="tablero-title">
+        <div class="pane-head"><div><h2 id="tablero-title">Órdenes de servicio</h2><p>Elige la siguiente acción de cada vehículo o abre su detalle para hacer cambios.</p></div><label class="board-search"><span class="sr-only">Buscar por folio, vehículo o servicio</span><span aria-hidden="true" data-icon="search"></span><input id="orden-buscar" type="search" placeholder="Buscar folio o vehículo"></label></div>
+        <div class="state-legend" id="orden-leyenda" aria-label="Estados de las órdenes"></div>
+        <div class="board-filters" id="board-filters" aria-label="Filtrar por estado"></div>
+        <div class="board" id="board" aria-busy="true"><p class="notice">Cargando órdenes…</p></div>
+      </section>
+      <section class="admin-pane" id="bahias" aria-labelledby="bahias-title" hidden>
+        <div class="pane-head"><div><h2 id="bahias-title">Qué auto está en cada rampa</h2><p>Cada rampa es un lugar de trabajo del taller. Aquí ves qué auto está en cada una y qué le toca.</p></div></div>
+        <p class="bay-count" id="bay-count"></p><div id="bay-grid" class="bay-grid"></div><div id="bay-unassigned" class="bay-unassigned"></div>
+      </section>
+      <section class="admin-pane" id="agenda-interna" aria-labelledby="recepcion-title" hidden>
+        <div class="pane-head"><div><h2 id="recepcion-title">Agenda y recepción</h2><p>Registra la llegada de un vehículo para abrir su orden de servicio.</p></div><label>Filtrar por fecha<input id="recepcion-fecha" type="date"></label></div>
+        <div id="recepcion-lista" class="surface"></div>
+      </section>
+    </main>
+  </div>
+  <dialog class="order-dialog" id="detalle-dialog" aria-labelledby="detalle-title"><div class="dialog-inner" id="detalle"></div></dialog>
+  <dialog class="order-dialog" id="asignar-dialog" aria-labelledby="asignar-title"><div class="dialog-inner">
+    <h2 id="asignar-title"></h2><form class="detail-section" id="asignar-form">
+      <label>Vehículo sin rampa<select id="asignar-orden" required></select></label>
+      <p class="notice error" id="asignar-error" role="alert" hidden></p>
+      <div class="actions"><button class="btn primary" type="submit">Asignar rampa</button><button class="btn outline" id="asignar-cerrar" type="button">Cancelar</button></div>
+    </form>
+  </div></dialog>
+</body>
+</html>

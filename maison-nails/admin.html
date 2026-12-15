@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f1">
+  <title>Panel interno | Maison Nails &amp; Spa</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="maison.js" defer></script>
+  <script src="panel.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#panel">Ir al contenido del panel</a>
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Panel interno">
+      <div class="sidebar-brand">
+        <a class="wordmark" href="admin.html" aria-label="Maison Nails &amp; Spa, panel interno">Maison<span>Nails &amp; Spa</span></a>
+      </div>
+      <nav aria-label="Secciones del panel" id="admin-nav">
+        <a href="#agenda" data-view="agenda"><span data-icon="calendar"></span>Agenda</a>
+        <a href="#clientas" data-view="clientas"><span data-icon="people"></span>Clientas</a>
+        <a href="#membresias" data-view="membresias"><span data-icon="card"></span>Membresías</a>
+        <a href="#recordatorios" data-view="recordatorios"><span data-icon="message"></span>Recordatorios</a>
+      </nav>
+      <a class="sidebar-link" href="index.html"><span data-icon="north-east"></span> Sitio de reservas</a>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-bar">
+        <span class="admin-bar-label">Panel interno</span>
+        <span class="demo-label">DEMO · datos de ejemplo</span>
+      </header>
+      <main id="panel" class="admin-content" tabindex="-1">
+        <div class="storage-notice" data-storage-notice role="status"></div>
+        <div id="admin-view">
+        <div id="view-top"></div>
+        <section id="panel-help" class="panel-help" aria-labelledby="help-title" hidden>
+          <div><h2 id="help-title">Cómo usar este panel</h2><ol>
+            <li>Empieza en Ahora y confirma las citas pendientes.</li>
+            <li>En Agenda, finaliza la cita al terminar el servicio.</li>
+            <li>Abre Clientas para consultar su historial y sus visitas disponibles.</li>
+          </ol></div>
+          <button class="button outline" type="button" id="dismiss-help">Entendido</button>
+        </section>
+        <div id="view-content"><p class="feedback feedback-loading" role="status">Cargando el panel…</p></div>
+        </div>
+        <div class="action-notice" id="action-notice" hidden>
+          <span id="action-message"></span><button class="button primary" id="undo-action" type="button">Deshacer</button>
+        </div>
+        <div id="admin-announcement" class="sr-only" role="status"></div>
+        <noscript><p class="feedback error">Activa JavaScript para usar el panel de la demo.</p></noscript>
+      </main>
+    </div>
+  </div>
+  <dialog id="admin-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Barber Shop · DEMO · Reservar</title>
+<meta name="description" content="Reserva tu corte o barba en Machine Barber Shop, Atlixcáyotl, Puebla. Demo con datos de ejemplo.">
+<link rel="stylesheet" href="estilos.css?v=1">
+<script src="barberia.js"></script>
+</head>
+<body>
+<a class="skip" href="#reservar">Ir a reservar</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <a href="admin.html">Ver panel de la barbería</a>
+</div>
+<header class="site-head">
+  <span class="brand">Machine Barber Shop</span>
+  <nav class="site-nav" aria-label="Secciones">
+    <a href="#reservar">Reservar</a>
+    <a href="#lealtad">Lealtad</a>
+    <a href="#citas">Mis citas</a>
+    <a href="#ubicacion">Ubicación</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div data-storage-notice></div>
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-copy">
+      <p class="eyebrow">Atlixcáyotl, Puebla</p>
+      <h1 id="h1">Tu silla ya está lista. Elige la hora.</h1>
+      <p class="lead">Reserva corte o barba con el barbero que prefieras, ve los horarios libres al momento y junta sellos para tu corte gratis.</p>
+      <div class="actions">
+        <a class="btn primary" href="#reservar"><span data-icon="calendar"></span>Reservar cita</a>
+        <a class="btn ghost" id="call" href="tel:+522222251838"><span data-icon="phone"></span>Llamar al <span data-p="phone"></span></a>
+      </div>
+      <ul class="facts">
+        <li><span data-icon="clock"></span><span data-p="hours"></span></li>
+        <li><span data-icon="pin"></span><span data-p="address"></span></li>
+      </ul>
+    </div>
+    <img class="hero-art" src="hero.svg" width="520" height="470" alt="Navaja de barbero abierta, máquina de corte y peine sobre un disco oscuro">
+  </section>
+
+  <section class="how" aria-label="Cómo funciona">
+    <ol>
+      <li><b>1</b><span>Elige servicio y barbero</span></li>
+      <li><b>2</b><span>Mira horarios libres reales</span></li>
+      <li><b>3</b><span>Confirma y avisa por WhatsApp</span></li>
+    </ol>
+  </section>
+
+  <section class="block" id="reservar" aria-labelledby="t-res" tabindex="-1">
+    <header class="block-head">
+      <h2 id="t-res">Reservar cita</h2>
+      <p class="muted">Servicios, precios y barberos son de ejemplo (DEMO).</p>
+    </header>
+    <div id="flow" aria-live="polite"></div>
+  </section>
+
+  <section class="block alt" id="lealtad" aria-labelledby="t-loy" tabindex="-1">
+    <div class="two">
+      <div>
+        <h2 id="t-loy">Cada diez cortes, uno va por la casa</h2>
+        <p class="muted">Cada corte, corte y barba o corte infantil terminado suma un sello. Al juntar diez, el siguiente corte no se cobra. Programa de ejemplo (DEMO).</p>
+        <ul class="plain">
+          <li><span data-icon="check"></span>Los sellos se ponen al terminar el servicio.</li>
+          <li><span data-icon="check"></span>Barba y perfilado no suman sello.</li>
+          <li><span data-icon="check"></span>Tu tarjeta se ve aquí y en tu confirmación.</li>
+        </ul>
+      </div>
+      <div id="loyalty"></div>
+    </div>
+  </section>
+
+  <section class="block" id="citas" aria-labelledby="t-cit" tabindex="-1">
+    <header class="block-head"><h2 id="t-cit">Mis citas</h2><p class="muted">Escribe tu nombre y teléfono para ver o cancelar tus citas. Para probar: Alejandro Aguilar, 555 020 1000.</p></header>
+    <div id="mine"></div>
+  </section>
+
+  <section class="block alt" id="ubicacion" aria-labelledby="t-ubi" tabindex="-1">
+    <h2 id="t-ubi">Cómo llegar</h2>
+    <div class="two">
+      <div>
+        <ul class="plain info">
+          <li><span data-icon="pin"></span><span data-p="address"></span></li>
+          <li><span data-icon="clock"></span><span data-p="hours"></span></li>
+          <li><span data-icon="phone"></span><a href="tel:+522222251838"><span data-p="phone"></span></a></li>
+        </ul>
+        <a class="btn outline" id="route" href="#" target="_blank" rel="noopener"><span data-icon="right"></span>Cómo llegar</a>
+      </div>
+      <iframe class="map" id="map" title="Mapa de Machine Barber Shop" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Machine Barber Shop · demostración de reserva en línea. Servicios, precios, barberos, clientes y sellos son datos de ejemplo. Dirección, teléfono y horario provienen de la ficha pública del negocio.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button" class="btn outline compact">Deshacer</button></div>
+<script src="reserva.js"></script>
+</body>
+</html>

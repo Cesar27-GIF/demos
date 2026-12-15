@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es" data-preset="nova">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de recepción</title>
+<link rel="stylesheet" href="estilos.css?v=2">
+<script src="estudio.js"></script>
+</head>
+<body class="panel">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <div class="switch"><span>Ver como</span><nav aria-label="Cambiar de estudio" data-switch="admin.html"></nav></div>
+</div>
+<header class="site-head">
+  <span class="brand"><span data-p="name"></span><small>Panel de recepción</small></span>
+  <nav class="site-nav" id="panel-nav" aria-label="Vistas del panel">
+    <a href="#hoy" data-view="hoy"><span data-icon="home"></span>Hoy</a>
+    <a href="#alumnos" data-view="alumnos"><span data-icon="people"></span>Alumnos</a>
+    <a href="#vencimientos" data-view="vencimientos"><span data-icon="bell"></span>Vencimientos</a>
+    <a class="nav-panel" data-link="index.html" href="index.html">Ver sitio de reservas</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div data-storage-notice></div>
+  <section class="help" id="help" aria-labelledby="help-t" hidden>
+    <div><h2 id="help-t">Cómo usar este panel</h2>
+      <ol><li>Ahora muestra la clase que sigue. Toca Llegó cuando la persona llegue.</li><li>Si alguien cancela, la lista de espera sube sola. Avisa por WhatsApp desde el mismo bloque.</li><li>Cada cambio se puede deshacer durante 8 segundos.</li></ol></div>
+    <button type="button" class="btn outline" id="help-ok">Entendido</button>
+  </section>
+  <div id="app"></div>
+</main>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button" class="btn outline compact">Deshacer</button></div>
+<script src="panel.js"></script>
+</body>
+</html>

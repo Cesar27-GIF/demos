@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Barber Shop · DEMO · Panel</title>
+<link rel="stylesheet" href="estilos.css?v=1">
+<script src="barberia.js"></script>
+</head>
+<body class="panel">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <a href="index.html">Ver sitio de reservas</a>
+</div>
+<header class="site-head">
+  <span class="brand">Machine Barber Shop<small>Panel de la barbería</small></span>
+  <nav class="site-nav" id="panel-nav" aria-label="Vistas del panel">
+    <a href="#ahora" data-view="ahora"><span data-icon="scissors"></span>Ahora</a>
+    <a href="#agenda" data-view="agenda"><span data-icon="calendar"></span>Agenda</a>
+    <a href="#clientes" data-view="clientes"><span data-icon="people"></span>Clientes</a>
+    <a href="#resumen" data-view="resumen"><span data-icon="chart"></span>Resumen</a>
+  </nav>
+</header>
+<div class="toolbar">
+  <p class="clock"><span data-icon="clock"></span><span>Reloj DEMO <b id="clock">--:--</b></span></p>
+  <button type="button" class="btn outline compact" id="adv"><span data-icon="play"></span>Avanzar 15 min</button>
+  <button type="button" class="btn primary" id="walk-open"><span data-icon="plus"></span>Agregar cliente sin cita</button>
+</div>
+
+<main id="main" tabindex="-1">
+  <div data-storage-notice></div>
+  <section class="help" id="help" aria-labelledby="help-t" hidden>
+    <div><h2 id="help-t">Cómo usar este panel</h2>
+      <ol><li>Ahora muestra quién está en cada silla y quién sigue. Toca Llegó, Empezar y Terminar.</li><li>Agregar cliente sin cita lo manda al primer barbero libre.</li><li>Al terminar un corte se pone el sello. Cada cambio se puede deshacer durante 8 segundos.</li></ol></div>
+    <button type="button" class="btn outline" id="help-ok">Entendido</button>
+  </section>
+  <div id="app"></div>
+</main>
+
+<dialog id="dlg-walk" aria-labelledby="walk-t">
+  <form id="walk-form" novalidate>
+    <h2 id="walk-t">Agregar cliente sin cita</h2>
+    <p class="muted">Se asigna al primer barbero libre. Nombre y teléfono son opcionales; con teléfono suma sellos.</p>
+    <label for="w-svc">Servicio</label><select id="w-svc"></select>
+    <label for="w-name">Nombre (opcional)</label><input id="w-name" autocomplete="off">
+    <label for="w-phone">Teléfono (opcional)</label><input id="w-phone" inputmode="tel" autocomplete="off">
+    <p id="walk-err" class="form-err" role="alert"></p>
+    <div class="actions"><button type="button" class="btn outline" data-close>Cancelar</button><button type="submit" class="btn primary"><span data-icon="plus"></span>Agregar a la silla libre</button></div>
+  </form>
+</dialog>
+<dialog id="dlg-appt" aria-labelledby="appt-t"><div id="appt-body"></div></dialog>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-undo" type="button" class="btn outline compact">Deshacer</button></div>
+<script src="panel.js"></script>
+</body>
+</html>

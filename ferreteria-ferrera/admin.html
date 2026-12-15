@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería Ferrera · DEMO · Panel de mostrador</title>
+<link rel="stylesheet" href="estilos.css?v=1">
+<script src="ferrera.js"></script>
+</head>
+<body class="panel">
+<a class="skip" href="#main">Ir al contenido</a>
+<div class="demo-bar">
+  <span class="demo-tag">DEMO · datos de ejemplo</span>
+  <a href="index.html">Ver tienda del cliente</a>
+</div>
+<header class="site-head">
+  <span class="brand"><span class="brand-mark" data-icon="wrench"></span><span>Ferretería Ferrera <small>Panel de mostrador</small></span></span>
+  <nav class="site-nav" id="panel-nav" aria-label="Vistas del panel">
+    <a href="#ahora" data-view="ahora"><span data-icon="bell"></span>Ahora</a>
+    <a href="#pedidos" data-view="pedidos"><span data-icon="list"></span>Pedidos</a>
+    <a href="#inventario" data-view="inventario"><span data-icon="box"></span>Inventario</a>
+    <a href="#resumen" data-view="resumen"><span data-icon="chart"></span>Resumen del día</a>
+  </nav>
+  <div class="field inline">
+    <label for="b-filter">Sucursal</label>
+    <select id="b-filter"><option value="">Todas</option><option value="pue">Puebla</option><option value="tla">Tlaxcala</option></select>
+  </div>
+</header>
+<div data-storage-notice></div>
+
+<main id="main" tabindex="-1">
+  <section class="intro" id="intro" aria-label="Cómo usar el panel" hidden>
+    <ol>
+      <li><span class="num">1</span><span>"Ahora" muestra lo que pide atención en el mostrador.</span></li>
+      <li><span class="num">2</span><span>Cambia el estado de cada pedido con los botones.</span></li>
+      <li><span class="num">3</span><span>En Inventario ajusta existencias; todo se puede deshacer.</span></li>
+    </ol>
+    <button type="button" class="btn quiet" data-act="dismiss-intro">Entendido</button>
+  </section>
+  <div id="view" aria-live="off"></div>
+</main>
+
+<footer class="site-foot">
+  <p>Datos de ejemplo (DEMO) que se reinician cada día. Los pedidos de la tienda del cliente aparecen aquí al instante.</p>
+  <p><button type="button" class="btn quiet" data-act="reset"><span data-icon="refresh"></span>Restablecer datos de ejemplo</button></p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button type="button" id="toast-undo" class="btn quiet" hidden><span data-icon="undo"></span>Deshacer</button></div>
+<script src="panel.js"></script>
+</body>
+</html>
