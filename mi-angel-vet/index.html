@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi angel vet · Veterinaria en Granjas de San Isidro, Puebla (propuesta)</title>
+<meta name="description" content="Propuesta de sitio para Mi angel vet: citas en línea y carnet digital de vacunas.">
+<link rel="stylesheet" href="style.css?v=1"></head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><div class="wrap hbar">
+  <a class="brand" href="#inicio">Mi angel vet<small>Veterinaria · Puebla</small></a>
+  <nav class="m" aria-label="Principal">
+    <a href="#servicios">Servicios</a><a href="#mi-mascota">Mi mascota</a><a href="#ubicacion">Dónde estamos</a>
+    <a class="btn" href="#cita">Agendar cita</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero" id="inicio"><div class="wrap hgrid">
+  <div>
+    <p class="eyebrow">Veterinaria de barrio en Granjas de San Isidro</p>
+    <h1>Tu mascota, con paciencia, cariño y seguimiento.</h1>
+    <p class="lede">Así nos describen quienes ya vinieron. Agenda tu cita sin llamar y ten el carnet de vacunas de tu mascota siempre a la mano.</p>
+    <div class="acts"><a class="btn" href="#cita">Agendar cita</a><a class="btn out" href="#mi-mascota">Ver carnet de mi mascota</a></div>
+    <p class="hours">Abre desde las 9 a.m. y cierra a las 8 p.m. · Días de atención: <span class="pend">por confirmar con la clínica</span></p>
+  </div>
+  <aside class="libreta" aria-labelledby="op-t">
+    <h2 id="op-t" style="font-size:20px">Opiniones en Google</h2>
+    <div class="score"><b>4.9</b><span class="meta">de 5 · 189 opiniones</span></div>
+    <blockquote><p>Muy buenos doctores</p></blockquote>
+    <blockquote><p>Buen trato… con mucha paciencia y cariño</p></blockquote>
+    <blockquote><p>Siempre están al pendiente de los pacientes</p></blockquote>
+    <ul class="tags" aria-label="Lo que más mencionan"><li>Precios</li><li>Accesibles</li><li>Paciencia</li></ul>
+    <p class="meta" style="margin:12px 0 0">Fragmentos de reseñas públicas en Google Maps (verificado el 14 dic 2026).</p>
+  </aside>
+</div></section>
+
+<section class="alt" id="servicios"><div class="wrap">
+  <div class="shead"><p class="eyebrow">Servicios</p><h2>Lo que suele atender una veterinaria como esta</h2>
+    <p>Ejemplo típico del giro: la clínica confirma cuáles ofrece. No mostramos precios; pregunta directamente.</p></div>
+  <div class="grid4">
+    <article class="card"><h3>Consulta general</h3><p>Revisión de salud y orientación para tu mascota.</p><span class="pend">Por confirmar con la clínica</span><p class="meta" style="margin-top:8px">Pregunta por precios</p></article>
+    <article class="card"><h3>Vacunación</h3><p>Esquema de vacunas con su fecha de refuerzo en el carnet.</p><span class="pend">Por confirmar con la clínica</span><p class="meta" style="margin-top:8px">Pregunta por precios</p></article>
+    <article class="card"><h3>Desparasitación</h3><p>Interna y externa, con aviso de la próxima fecha.</p><span class="pend">Por confirmar con la clínica</span><p class="meta" style="margin-top:8px">Pregunta por precios</p></article>
+    <article class="card"><h3>Cirugía</h3><p>Valoración previa con el médico.</p><span class="pend">Por confirmar con la clínica</span><p class="meta" style="margin-top:8px">Pregunta por precios</p></article>
+  </div>
+</div></section>
+
+<section id="cita"><div class="wrap">
+  <div class="shead"><p class="eyebrow">Agendar cita</p><h2>Tres pasos, sin llamada</h2>
+    <p>La clínica recibe tu solicitud y te confirma por WhatsApp o llamada. Aún no es una cita confirmada.</p></div>
+  <div class="pasos">
+    <form class="card" id="f-cita" novalidate aria-labelledby="paso-t">
+      <ol class="stepper" id="stepper" aria-label="Pasos"><li>1 Mascota</li><li>2 Día y hora</li><li>3 Tus datos</li></ol>
+      <h3 id="paso-t" class="sr" tabindex="-1">Paso 1 de 3</h3>
+      <div data-paso="1">
+        <div class="f"><label for="m-nombre">Nombre de la mascota</label><input id="m-nombre" name="mascota" autocomplete="off" maxlength="40"></div>
+        <div class="f"><span class="lab" id="l-esp">Es un</span><div class="opts" role="radiogroup" aria-labelledby="l-esp" id="esp"></div></div>
+        <div class="f"><label for="m-motivo">Motivo de la visita</label><select id="m-motivo" name="motivo"><option value="">Elige uno</option></select></div>
+      </div>
+      <div data-paso="2" hidden>
+        <div class="f"><span class="lab" id="l-dia">Día</span><div class="dias" id="dias" role="radiogroup" aria-labelledby="l-dia"></div></div>
+        <div class="f"><span class="lab" id="l-hora">Hora disponible</span><div class="horas" id="horas" role="radiogroup" aria-labelledby="l-hora"></div><small>Horario de ejemplo: de 9 a.m. a 8 p.m. Los días de atención y el horario están <span class="pend">por confirmar</span>: la clínica te confirma tu cita. Solo se muestran horas libres.</small></div>
+      </div>
+      <div data-paso="3" hidden>
+        <div class="f"><label for="d-nombre">Tu nombre</label><input id="d-nombre" name="dueno" autocomplete="name" maxlength="60"></div>
+        <div class="f"><label for="d-tel">Tu teléfono (10 dígitos)</label><input id="d-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="221 105 1600"><small>Solo lo usa la clínica para confirmar tu cita y enviar recordatorios. <a href="#privacidad">Aviso de privacidad [POR CONFIRMAR]</a></small></div>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav2"><button type="button" class="btn out" id="atras" hidden>Atrás</button><button type="submit" class="btn" id="sig">Siguiente</button></div>
+    </form>
+    <aside class="card resumen" aria-labelledby="res-t" aria-live="polite"><h3 id="res-t" style="margin-bottom:12px">Resumen</h3><dl id="resumen"></dl></aside>
+  </div>
+  <div id="ok" class="ok-box" hidden tabindex="-1" role="status"></div>
+</div></section>
+
+<section class="alt" id="mi-mascota"><div class="wrap">
+  <div class="shead"><p class="eyebrow">Mi mascota</p><h2>Carnet digital de vacunas y desparasitación</h2>
+    <p>Escribe el teléfono con el que registraron a tu mascota. Datos de ejemplo para la demostración.</p></div>
+  <form id="f-carnet" class="card" novalidate style="max-width:520px">
+    <div class="f"><label for="c-tel">Teléfono (10 dígitos)</label><input id="c-tel" aria-describedby="c-err" type="tel" inputmode="tel" placeholder="55 5010 0001" autocomplete="tel"><small>Para probar: 55 5010 0001 (Luna) o 55 5010 0003 (Michi). En la versión real se confirma con un código por WhatsApp.</small></div>
+    <p class="err" id="c-err" role="alert"></p>
+    <button class="btn" type="submit">Ver carnet</button>
+  </form>
+  <div id="carnet" class="carnet" aria-live="polite"></div>
+</div></section>
+
+<section id="ubicacion"><div class="wrap ub">
+  <div><p class="eyebrow">Dónde estamos</p><h2>Granjas de San Isidro, Puebla</h2>
+    <p style="margin-top:16px">Flores Magón U 87 a Ote. 1016 a<br>Granjas de San Isidro, 72587 Puebla</p>
+    <p>Abre 9 a.m. · cierra 8 p.m.<br>Días: <span class="pend">por confirmar</span></p>
+    <p><a href="tel:+522211051600"><strong>221 105 1600</strong></a></p>
+    <div class="acts"><a class="btn" href="https://wa.me/522211051600" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn out" href="tel:+522211051600">Llamar</a>
+    <a class="btn out" href="https://www.google.com/maps/search/?api=1&query=Flores+Mag%C3%B3n+U+87+a+Ote.+1016+a%2C+Granjas+de+San+Isidro%2C+72587+Puebla" target="_blank" rel="noopener">Cómo llegar</a></div></div>
+  <div class="mapa"><iframe title="Mapa de Mi angel vet" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Flores+Mag%C3%B3n+U+87+a+Ote.+1016+a%2C+Granjas+de+San+Isidro%2C+72587+Puebla&amp;output=embed"></iframe></div>
+</div></section>
+</main>
+<footer class="pie"><div class="wrap">
+  <p><strong>Propuesta de sitio preparada por César Arévalo para Mi angel vet · no es el sitio oficial</strong></p>
+  <p>Datos de mascotas y dueños: ejemplo de demostración. Precios y servicios: por confirmar con la clínica.</p>
+  <p id="privacidad"><strong>Aviso de privacidad [POR CONFIRMAR]</strong>: responsable [POR CONFIRMAR]. Los datos (nombre y teléfono) se usarían solo para confirmar citas y enviar recordatorios de vacunas.</p>
+  <p><a href="admin.html">Panel de la clínica</a></p>
+</div></footer>
+<div class="bar-m" aria-label="Contacto rápido"><a class="btn" href="https://wa.me/522211051600" target="_blank" rel="noopener">WhatsApp</a><a class="btn out" href="tel:+522211051600">Llamar 221 105 1600</a></div>
+<script src="store.js?v=1"></script><script src="logica.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>
