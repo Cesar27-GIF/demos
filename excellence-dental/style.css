@@ -277,3 +277,17 @@ body.ag-open{overflow:hidden}
 @media(min-width:768px){.odo .side{grid-template-columns:1fr 160px;align-items:start}.odo .side .ph{max-width:160px;justify-self:end}}
 .hero .cta-row{margin-bottom:32px}
 body.hero-cta .mbar{display:none}
+/* Barra tipo pastilla flotante (ref. navbar.gallery: pill oscura, compacta, un botón claro) */
+header.top{background:transparent;border:0;padding:12px 12px 0;pointer-events:none}
+header.top .bar{pointer-events:auto;max-width:1080px;min-height:56px;padding:4px 6px 4px 24px;border-radius:999px;background:var(--green2);box-shadow:0 8px 24px rgba(15,45,41,.18)}
+header.top .brand{color:#fff;font-size:18px}
+header.top .brand small{color:var(--brass-soft)}
+header.top nav.d{gap:20px}
+header.top nav.d a:not(.btn){color:rgba(255,255,255,.78);font-size:14px}
+header.top nav.d a:not(.btn):hover{color:#fff}
+header.top nav.d .btn{background:#fff;border-color:#fff;color:var(--green2)}
+header.top nav.d .btn:hover{background:var(--brass-soft);border-color:var(--brass-soft)}
+header.top .m summary{color:#fff;border-color:rgba(255,255,255,.28)}
+header.top .m div{top:56px;box-shadow:0 8px 24px rgba(15,45,41,.18)}
+header.top :focus-visible{outline-color:var(--brass-soft)}
+html{scroll-padding-top:88px}
